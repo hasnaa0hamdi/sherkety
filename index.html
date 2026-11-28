@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a5cff">
+<title>كورساتي</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="كورساتي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادي ومنظم ومشجّع، زي خطة مذاكرة على الحيطة
+   IDEA: لوحة الدروس: كل درس مربع، وبيتلوّن لما يخلص
+   PICTURE: خريطة الـ٥١ درس بألوان المسارات تحت النسبة الكبيرة
+   COLOUR and TYPE: أبيض وأسود وأزرق #2a5cff، ولون لكل مسار؛ Readex Pro + IBM Plex Sans Arabic
+   LAYOUT: عمود واحد بعرض الموبايل، وشريط تبويب تحت */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f14);--ink:light-dark(#12141a,#eef0f5);--mut:light-dark(#646a78,#9aa1b0);--line:light-dark(#e6e8ee,#232733);--card:light-dark(#f4f6fa,#171a22);--acc:#2a5cff;--ok:light-dark(#0e8a5f,#3fcf8e);--late:light-dark(#c2410c,#ff8a4c);
+  --t0:#e8412c;--t1:#2a5cff;--t2:#0e9f6e;--t3:#c98a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+h1,h2,.big,.num{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+h2{font-size:19px;font-weight:700;margin:30px 0 10px}
+.hero{padding:22px 0 6px}
+.kick{color:var(--mut);font-size:14px}
+.big{font-size:clamp(52px,16vw,84px);font-weight:700;line-height:1;letter-spacing:-1px}
+.sub{color:var(--mut);font-size:15px;margin-top:6px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:5px;margin:18px 0 8px}
+.map button{aspect-ratio:1;border-radius:6px;border:2px solid var(--c);background:transparent;padding:0;cursor:pointer;min-height:22px}
+.map button.d{background:var(--c)}
+.map button:hover{transform:scale(1.15)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-inline-end:6px}
+.next{background:var(--acc);color:#fff;border-radius:22px;padding:18px;margin-top:22px;box-shadow:0 12px 30px -16px rgba(42,92,255,.8)}
+.next .kick{color:rgba(255,255,255,.8)}
+.next h3{font:700 21px/1.3 "Readex Pro",sans-serif;margin:6px 0 4px}
+.next p{margin:0;font-size:14px;opacity:.85}
+.next .row{margin-top:14px}
+.next .btn{border-color:#fff;color:#fff}.next .btn.pri{background:#fff;color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.stat{background:var(--card);border-radius:16px;padding:12px 14px}
+.stat .num{font-size:clamp(18px,5.6vw,24px);font-weight:700;line-height:1.25}
+.stat small{display:block;color:var(--mut);font-size:13px}
+.trk{height:9px;border-radius:5px;background:var(--card);overflow:hidden;margin:6px 0 2px}
+.trk i{display:block;height:100%;background:var(--c,var(--acc));border-radius:5px;transition:width .4s}
+.tr{padding:10px 0;border-bottom:1px solid var(--line)}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bh span{color:var(--mut);font-size:14px;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:none;color:var(--ink);font:500 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details.course{border:1.5px solid var(--line);border-radius:18px;margin-top:10px;overflow:hidden;border-inline-start:5px solid var(--c)}
+details.course>summary{list-style:none;padding:14px 14px 12px;cursor:pointer}
+details.course>summary::-webkit-details-marker{display:none}
+.cname{font-weight:600;line-height:1.35}
+.cmeta{font-size:13px;color:var(--mut);margin-top:2px}
+.tag{display:inline-block;font-size:12px;padding:1px 9px;border-radius:9px;background:var(--card);color:var(--mut);margin-inline-end:6px;white-space:nowrap}
+.tag.done{background:var(--ok);color:#fff}.tag.prog{background:var(--acc);color:#fff}.tag.late{background:var(--late);color:#fff}
+.cbody{padding:0 14px 14px}
+.info{font-size:14px;color:var(--mut);background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.info b{color:var(--ink);font-weight:500}
+.ls{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.ls input{flex:none;width:26px;height:26px;margin:2px 0 0;accent-color:var(--ok);cursor:pointer}
+.ls .lt{font-weight:500;line-height:1.4}
+.ls.d .lt{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--ok)}
+.ls small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.ls .x{margin-inline-start:auto}
+.ls.flash{animation:fl 1.6s}@keyframes fl{0%,40%{background:color-mix(in srgb,var(--acc) 18%,transparent)}}
+a{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn.danger{border-color:var(--late);color:var(--late)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.x{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--mut);font-size:20px;cursor:pointer}
+label.f{display:block;font-size:14px;color:var(--mut);margin:14px 0 4px}
+input:not([type=checkbox]),textarea{font:16px "IBM Plex Sans Arabic",sans-serif;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
+textarea{padding:10px 12px;min-height:80px;font-size:13px;direction:ltr}
+.addl{display:grid;grid-template-columns:minmax(0,1fr) 80px auto;gap:6px;margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.proj{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:10px;border-inline-start:5px solid var(--c)}
+.proj.d{background:var(--card)}
+.proj .ls{border:0;padding:0}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.note{font-size:13px;color:var(--mut)}
+.empty{color:var(--mut);padding:14px 0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tabs{position:fixed;inset-inline:0;bottom:0;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs a{flex:1;max-width:150px;min-height:60px;display:grid;place-items:center;text-decoration:none;color:var(--mut);font-size:14px;font-weight:500}
+.tabs a[aria-current=page]{color:var(--acc);font-weight:600;box-shadow:inset 0 3px 0 var(--acc)}
+#toast{position:fixed;inset-inline:12px;bottom:calc(74px + env(safe-area-inset-bottom));margin:0 auto;max-width:520px;background:#12141a;color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s;z-index:6}
+#toast.on{transform:none;opacity:1;pointer-events:auto}#toast.win{background:var(--ok)}
+#toast button{flex:none;min-height:38px;background:none;border:1.5px solid currentColor;color:inherit;border-radius:10px;padding:0 12px;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+[dir=ltr],.en{unicode-bidi:plaintext}
+.brand{display:none}
+.citem{display:block;width:100%;text-align:start;background:none;color:var(--ink);font:inherit;border:1.5px solid var(--line);border-inline-start:5px solid var(--c);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.citem:hover{background:var(--card)}
+.citem[aria-current=true]{background:var(--card);border-color:var(--c)}
+.cpanel{border:1.5px solid var(--line);border-top:6px solid var(--c);border-radius:20px;padding:20px 22px}
+.cpanel .cname{font:700 24px/1.3 "Readex Pro",sans-serif}
+.cpanel .cbody{padding:14px 0 0}
+@media(min-width:900px){
+  body{padding-bottom:0}
+  .tabs{inset-block:0;inset-inline-start:0;inset-inline-end:auto;width:230px;flex-direction:column;justify-content:flex-start;gap:4px;border-top:0;border-inline-end:1px solid var(--line);padding:26px 14px}
+  .brand{display:flex;align-items:center;gap:10px;font:700 20px "Readex Pro",sans-serif;padding:0 10px 22px}
+  .brand img{border-radius:9px}
+  .tabs a{flex:none;max-width:none;min-height:46px;place-items:center start;padding:0 14px;border-radius:12px;font-size:16px}
+  .tabs a:hover{background:var(--card)}
+  .tabs a[aria-current=page]{box-shadow:none;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+  .wrap{max-width:1300px;margin:0;margin-inline-start:230px;padding:8px clamp(28px,3.5vw,56px) 56px}
+  h2{font-size:21px;margin-top:36px}
+  .homeTop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start;padding-top:26px}
+  .hero{padding-top:0}
+  .side2 .next{margin-top:0}
+  .homeBot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+  .map{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:7px}
+  .cview{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+  .clist{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-inline-end:4px}
+  .cpanel{position:sticky;top:16px}
+  #projList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  #projList .proj{margin-top:0}
+  #v-setup{max-width:780px}
+  #toast{inset-inline-start:250px;bottom:24px}
+}
+@media(min-width:1400px){#projList{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:400px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.addl{grid-template-columns:minmax(0,1fr) 70px}.addl button{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="v-home">
+    <div class="homeTop"><div class="hero">
+      <div class="kick">الخطة: Zoho و AI والبيزنس</div>
+      <div class="big" id="pct">٠٪</div>
+      <div class="sub" id="pctSub"></div>
+      <div class="map" id="map" aria-label="خريطة الدروس"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="side2"><div class="next" id="next"></div>
+    <div class="stats" id="stats"></div></div></div>
+    <div class="homeBot"><div><h2>المسارات</h2>
+    <div id="tracks"></div></div>
+    <div><h2>الميزانية</h2>
+    <div class="stats" id="budget"></div></div></div>
+  </section>
+
+  <section id="v-courses" hidden>
+    <h2>الكورسات والدروس</h2>
+    <div class="chips" id="filt" role="group" aria-label="فلتر المسار"></div>
+    <div id="courseList"></div>
+  </section>
+
+  <section id="v-projects" hidden>
+    <h2>المشاريع العملية</h2>
+    <p class="note">المشاريع دي هي البورتفوليو بتاعك. علّمي على المشروع لما يخلص، وحطي لينك الديمو.</p>
+    <div id="projList"></div>
+  </section>
+
+  <section id="v-setup" hidden>
+    <h2>خطة المذاكرة</h2>
+    <div class="grid3">
+      <div><label class="f" for="sStart">تاريخ البداية</label><input type="date" id="sStart" data-s="start"></div>
+      <div><label class="f" for="sWeekly">ساعات في الأسبوع</label><input id="sWeekly" data-s="weekly" inputmode="decimal"></div>
+      <div><label class="f" for="sBuf">هامش أمان ٪</label><input id="sBuf" data-s="buffer" inputmode="numeric"></div>
+    </div>
+    <p class="note" id="planNote"></p>
+    <h2>نسخة احتياطية</h2>
+    <p class="note">التقدم بتاعك محفوظ على الجهاز ده بس. نزّلي نسخة كل فترة، وبيها تنقلي التقدم لجهاز تاني.</p>
+    <div class="row"><button class="btn" id="dlBk">نزّلي نسخة (ملف)</button><button class="btn" id="copyBk">انسخيها كنص</button></div>
+    <label class="f" for="impFile">استرجاع من ملف</label><input type="file" id="impFile" accept=".json,application/json">
+    <label class="f" for="imp">أو الصقي النص هنا</label><textarea id="imp"></textarea>
+    <div class="row"><button class="btn" id="doImp">استرجعي</button><button class="btn danger" id="reset">صفّري التقدم</button></div>
+  </section>
+</div>
+
+<nav class="tabs" aria-label="التنقل">
+  <div class="brand"><img src="icon-192.png" alt="" width="34" height="34"><span>كورساتي</span></div>
+  <a href="#home">الرئيسية</a><a href="#courses">الكورسات</a><a href="#projects">المشاريع</a><a href="#setup">الخطة</a>
+</nav>
+<div id="toast" role="status" aria-live="polite"><span id="tMsg"></span><button id="tBtn" hidden>تراجعي</button></div>
+
+<script id="seed" type="application/json">{"courses":[{"id":"C1","track":"Zoho","name":"Zoho CRM Certified Administrator (Tier 1)","provider":"Zoho Learn / Zoho Spark","url":"https://www.zoho.com/crm/learn/","priority":"Critical (Prerequisite - Tier 1)","weeks":3.0,"hours":15.0,"cost":66.0,"paid":0,"start":"2027-04-01","end":"2027-04-25","notes":"~3,299 EGP (~$66) — Will request company sponsorship (full or partial); editable"},{"id":"C2","track":"Zoho","name":"Zoho CRM Certified Consultant (Tier 2)","provider":"Zoho Learn / Zoho Spark","url":"https://www.zoho.com/crm/learn/","priority":"High (Business Process & Blueprints)","weeks":3.0,"hours":15.0,"cost":100.0,"paid":0,"start":"2027-06-01","end":"2027-06-25","notes":"~4,900 EGP (~$100 est.) — Will request company sponsorship (full or partial); editable"},{"id":"C3","track":"Zoho","name":"Zoho CRM Certified Developer (Tier 3)","provider":"Zoho Learn / Zoho Spark","url":"https://www.zoho.com/crm/developer/docs/","priority":"Critical (Deluge, APIs & Widgets)","weeks":4.0,"hours":20.0,"cost":100.0,"paid":0,"start":"2027-08-01","end":"2027-08-30","notes":"~4,900 EGP (~$100 est.) — Will request company sponsorship (full or partial); editable"},{"id":"C4","track":"AI & SW Engineering","name":"Generative AI with Large Language Models","provider":"DeepLearning.AI (Coursera)","url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","priority":"Critical","weeks":1.5,"hours":12.0,"cost":0,"paid":0,"start":"2027-02-01","end":"2027-02-14","notes":"Included with active Coursera Plus subscription ($0 extra)"},{"id":"C5","track":"AI & SW Engineering","name":"Building Systems with ChatGPT & Claude APIs (JSON & Tool Calling)","provider":"DeepLearning.AI / Anthropic (Coursera)","url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","priority":"Critical","weeks":1.5,"hours":10.0,"cost":0,"paid":0,"start":"2027-02-14","end":"2027-02-25","notes":"Included with active Coursera Plus subscription ($0 extra)"},{"id":"C6","track":"AI & SW Engineering","name":"Python Project for AI & Application Development (FastAPI / Flask)","provider":"IBM (Coursera)","url":"https://www.coursera.org/learn/python-project-for-ai-application-development","priority":"Critical","weeks":1.0,"hours":8.0,"cost":24.0,"paid":0,"start":"2027-02-25","end":"2027-03-06","notes":"Coursera Plus monthly subscription (Month 2 - $24/mo regional pricing)"},{"id":"C7","track":"AI & SW Engineering","name":"Grounding Models with Data: RAG & Vector Embeddings","provider":"DeepLearning.AI / IBM (Coursera)","url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","priority":"Critical (Top B2B Market Demand)","weeks":3.0,"hours":18.0,"cost":0,"paid":0,"start":"2027-03-06","end":"2027-03-26","notes":"Included with active Coursera Plus subscription ($0 extra)"},{"id":"C8","track":"AI & SW Engineering","name":"Introduction to Databases for Back-End Development & Vector DBs","provider":"Meta (Coursera)","url":"https://www.coursera.org/professional-certificates/meta-back-end-developer","priority":"High","weeks":1.5,"hours":12.0,"cost":24.0,"paid":0,"start":"2027-03-26","end":"2027-04-08","notes":"Coursera Plus monthly subscription (Month 3 - $24/mo regional pricing)"},{"id":"C9","track":"AI & SW Engineering","name":"Building Agentic Systems (LangGraph & CrewAI)","provider":"DeepLearning.AI / IBM (Coursera)","url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","priority":"Critical","weeks":3.0,"hours":18.0,"cost":0,"paid":0,"start":"2027-04-08","end":"2027-04-28","notes":"Included with active Coursera Plus subscription ($0 extra)"},{"id":"C10","track":"AI & SW Engineering","name":"Developing Front-End Apps with React (or Streamlit/Chainlit)","provider":"IBM (Coursera)","url":"https://www.coursera.org/professional-certificates/ibm-full-stack-cloud-developer","priority":"Medium - High","weeks":1.5,"hours":12.0,"cost":24.0,"paid":0,"start":"2027-04-28","end":"2027-05-11","notes":"Coursera Plus monthly subscription (Month 4 - $24/mo regional pricing)"},{"id":"C11","track":"AI & SW Engineering","name":"Introduction to Containers w/ Docker & AWS Cloud Technical Essentials","provider":"IBM / AWS (Coursera)","url":"https://www.coursera.org/learn/aws-cloud-technical-essentials","priority":"High (Production Launch)","weeks":2.0,"hours":14.0,"cost":24.0,"paid":0,"start":"2027-05-11","end":"2027-05-26","notes":"Coursera Plus monthly subscription (Month 5 - $24/mo regional pricing)"},{"id":"C12","track":"Project Management","name":"Engineering Project Management (Planning & Scope/Cost)","provider":"Rice University (Coursera)","url":"https://www.coursera.org/specializations/engineering-project-management","priority":"High (Pricing & Profit Protection)","weeks":2.0,"hours":16.0,"cost":24.0,"paid":0,"start":"2027-05-26","end":"2027-06-13","notes":"Coursera Plus monthly subscription (Month 1 - $24/mo regional pricing)"},{"id":"C13","track":"Company Setup & Hiring","name":"Recruiting, Hiring, and Onboarding Employees","provider":"University of Minnesota (Coursera)","url":"https://www.coursera.org/learn/recruiting-hiring-onboarding-employees","priority":"Critical (Team Building & Capital)","weeks":1.5,"hours":12.0,"cost":24.0,"paid":0,"start":"2027-06-13","end":"2027-06-26","notes":"Coursera Plus monthly subscription (Month 6 - $24/mo regional pricing)"},{"id":"C14","track":"Company Setup & Hiring","name":"Launching the Venture","provider":"University of Pennsylvania / Wharton (Coursera)","url":"https://www.coursera.org/learn/wharton-launching-the-venture","priority":"High (Venture Structuring & Cash Flow)","weeks":1.5,"hours":12.0,"cost":0,"paid":0,"start":"2027-06-26","end":"2027-07-09","notes":"Included with active Coursera Plus subscription ($0 extra)"}],"lessons":[{"id":"L1","c":"C1","t":"Module Customization, Page Layouts, Fields & Validation Rules","skill":"Custom Modules, Page Layouts, Field Types & Validation Logic","h":4.0,"url":"https://www.zoho.com/crm/learn/","note":"Official Zoho Learn Admin Path; focus on CRM data architecture"},{"id":"L2","c":"C1","t":"Security Architecture: Roles, Profiles, Data Sharing Rules & Territories","skill":"Enterprise Access Control, Role Hierarchy & Territory Management","h":4.0,"url":"https://www.zoho.com/crm/learn/","note":"Configure private sharing models & field-level security permissions"},{"id":"L3","c":"C1","t":"Standard Automation: Workflow Rules, Assignment/Escalation Rules & Approvals","skill":"Automated Lead Routing, Notification Triggers & Multi-Tier Approvals","h":4.0,"url":"https://www.zoho.com/crm/learn/","note":"Design automated lead assignment rules & escalation workflows"},{"id":"L4","c":"C1","t":"Reports, Dashboards, Data Migration & Tier 1 Mock Assessment","skill":"Executive Analytics, CSV/Excel Migration & Exam Readiness","h":3.0,"url":"https://www.zoho.com/crm/learn/","note":"50 MCQs / 60 mins / 70% pass score; practice with sample questions"},{"id":"L5","c":"C2","t":"End-to-End Business Process Mapping with Blueprints & CommandCenter","skill":"Multi-Stage Blueprint Transitions, CommandCenter Journeys & SLA Rules","h":4.0,"url":"https://www.zoho.com/crm/learn/","note":"Official Zoho Learn Consultant Path; enforce required data at transitions"},{"id":"L6","c":"C2","t":"Sales Cadences, Scoring Rules, Wizards & Omnichannel Setup","skill":"Touchpoint Sequencing, Propensity Scoring & Channel Orchestration","h":4.0,"url":"https://www.zoho.com/crm/learn/","note":"Setup automated follow-up sequences & multi-channel client portals"},{"id":"L7","c":"C2","t":"Cross-App Ecosystem Architecture (CRM + Desk + Books + Analytics)","skill":"Zoho One Native Syncing, Finance Invoicing & Helpdesk Integration","h":4.0,"url":"https://www.zoho.com/crm/learn/","note":"Configure 2-way sync with Books for billing & Desk for client support"},{"id":"L8","c":"C2","t":"Client Solutioning Case Studies & Tier 2 Mock Assessment","skill":"Consulting Discovery, Needs Analysis & Business Solution Framing","h":3.0,"url":"https://www.zoho.com/crm/learn/","note":"Solve complex B2B business scenarios & pass Tier 2 mock exams"},{"id":"L9","c":"C3","t":"Advanced Deluge Custom Functions, Schedules & CRM REST APIs","skill":"Deluge Scripting, Scheduled Cron Tasks, REST Endpoints & COQL Queries","h":6.0,"url":"https://www.zoho.com/crm/developer/docs/","note":"Official Zoho CRM Developer Docs; test Deluge standalone functions"},{"id":"L10","c":"C3","t":"Webhooks, Connections (OAuth 2.0) & Third-Party Integrations","skill":"OAuth 2.0 Handshakes, Secure Payload Handling & Webhook Receivers","h":5.0,"url":"https://www.zoho.com/crm/developer/docs/","note":"Connect Zoho CRM with Python/FastAPI microservices & payment APIs"},{"id":"L11","c":"C3","t":"Zoho CRM Widgets (JS SDK), Client Scripts & Custom Buttons","skill":"Embedded JS Widgets SDK, UI Extension, Client Scripts & Custom Buttons","h":5.0,"url":"https://www.zoho.com/crm/developer/docs/","note":"Build interactive iframe widgets using JS SDK to embed custom AI UI"},{"id":"L12","c":"C3","t":"Governance Limits, Debugging & Tier 3 Official Developer Exam","skill":"API Rate Limiting, Audit Logs, Error Handling & Exam Clearance","h":4.0,"url":"https://www.zoho.com/crm/developer/docs/","note":"Pass official Tier 3 Zoho CRM Developer Certification exam"},{"id":"L13","c":"C4","t":"Lesson 1: How LLMs & Transformer Architectures Work","skill":"Understanding Tokens, Context Windows & Architecture","h":4.0,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L14","c":"C4","t":"Lesson 2: Advanced Prompt Engineering & In-Context Learning","skill":"Optimizing Output Accuracy Without Retraining","h":4.0,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L15","c":"C4","t":"Lesson 3: Generation Hyperparameters & Model Selection","skill":"Balancing Speed, Cost, Latency & Quality","h":4.0,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L16","c":"C5","t":"Lesson 1: Programmatic Access to OpenAI & Claude APIs with Python","skill":"Sending & Handling API Requests Programmatically","h":3.0,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L17","c":"C5","t":"Lesson 2: Enforcing Structured JSON Outputs from LLMs","skill":"Connecting AI Outputs to Databases & Zoho CRM","h":3.5,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":"Critical for backend software integration"},{"id":"L18","c":"C5","t":"Lesson 3: Function Calling & Tool Use for Action Execution","skill":"Enabling AI to Execute Real Actions & Functions","h":3.5,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L19","c":"C6","t":"Lesson 1: Professional Python Project Architecture & Unit Testing","skill":"Writing Clean, Maintainable, Testable Code","h":2.5,"url":"https://www.coursera.org/learn/python-project-for-ai-application-development","note":""},{"id":"L20","c":"C6","t":"Lesson 2: Building REST APIs with FastAPI & Flask","skill":"Transforming AI Scripts into Production Web Services","h":3.0,"url":"https://www.coursera.org/learn/python-project-for-ai-application-development","note":"FastAPI implementation recommended"},{"id":"L21","c":"C6","t":"Lesson 3: Hands-On Project: Packaging AI within an API Service","skill":"Testing & Documenting Endpoints via Swagger / Postman","h":2.5,"url":"https://www.coursera.org/learn/python-project-for-ai-application-development","note":""},{"id":"L22","c":"C7","t":"Lesson 1: Document Loading, Parsing & Chunking Strategies","skill":"Processing Corporate PDFs & Unstructured Files","h":4.5,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L23","c":"C7","t":"Lesson 2: Vector Embeddings & Semantic Search Principles","skill":"Transforming Text into High-Dimensional Vectors","h":4.5,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L24","c":"C7","t":"Lesson 3: Building Complete RAG Pipelines & Hallucination Mitigation","skill":"Accurate Enterprise Retrieval Grounded in Documents","h":5.0,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L25","c":"C7","t":"Lesson 4: Retrieval Optimization (Hybrid Search & Re-ranking)","skill":"Enhancing Retrieval Quality for Commercial SaaS","h":4.0,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L26","c":"C8","t":"Lesson 1: Relational Databases & SQL / PostgreSQL Fundamentals","skill":"Persisting User Data, Chat Logs & Sessions","h":4.0,"url":"https://www.coursera.org/professional-certificates/meta-back-end-developer","note":""},{"id":"L27","c":"C8","t":"Lesson 2: Schema Design, Relations & Query Indexing","skill":"Ensuring Fast Query Performance & Data Integrity","h":4.0,"url":"https://www.coursera.org/professional-certificates/meta-back-end-developer","note":""},{"id":"L28","c":"C8","t":"Lesson 3: Hands-On Vector Databases (pgvector & Chroma)","skill":"Storing & Querying High-Dimensional Embeddings","h":4.0,"url":"https://www.coursera.org/professional-certificates/meta-back-end-developer","note":"pgvector with PostgreSQL recommended"},{"id":"L29","c":"C9","t":"Lesson 1: Autonomous Agent Architectures & ReAct Pattern","skill":"Understanding How Agents Plan, Act & Observe","h":4.5,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L30","c":"C9","t":"Lesson 2: Multi-Step Agentic Workflows with LangGraph","skill":"State Machines, Decision Cycles & Memory Management","h":5.0,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L31","c":"C9","t":"Lesson 3: Collaborative Multi-Agent Teams with CrewAI","skill":"Orchestrating Specialized Roles & Delegations","h":4.5,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L32","c":"C9","t":"Lesson 4: Custom Tool Integration & Connecting Agents to RAG","skill":"Combining Knowledge Base Retrieval with Tool Execution","h":4.0,"url":"https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications","note":""},{"id":"L33","c":"C10","t":"Lesson 1: Rapid AI Chat Interface with Chainlit or Streamlit","skill":"Deploying Client MVPs in Record Time","h":3.0,"url":"https://www.coursera.org/professional-certificates/ibm-full-stack-cloud-developer","note":"Start with this immediately for rapid client demos"},{"id":"L34","c":"C10","t":"Lesson 2: React Fundamentals, Components & State Management","skill":"Building Modern, Scalable Web Interfaces","h":4.5,"url":"https://www.coursera.org/professional-certificates/ibm-full-stack-cloud-developer","note":""},{"id":"L35","c":"C10","t":"Lesson 3: Integrating React Frontend with FastAPI Backend","skill":"Real-Time Streaming Responses & Chat UX","h":4.5,"url":"https://www.coursera.org/professional-certificates/ibm-full-stack-cloud-developer","note":""},{"id":"L36","c":"C11","t":"Lesson 1: Docker Fundamentals & Writing Production Dockerfiles","skill":"Containerizing Full-Stack Applications","h":4.5,"url":"https://www.coursera.org/learn/aws-cloud-technical-essentials","note":""},{"id":"L37","c":"C11","t":"Lesson 2: Multi-Service Orchestration with Docker Compose","skill":"Managing App, DB & Cache in Unified Environments","h":3.5,"url":"https://www.coursera.org/learn/aws-cloud-technical-essentials","note":""},{"id":"L38","c":"C11","t":"Lesson 3: AWS Cloud Infrastructure Basics (EC2, S3, IAM)","skill":"Provisioning Cloud Compute & Managing API Secrets","h":4.0,"url":"https://www.coursera.org/learn/aws-cloud-technical-essentials","note":""},{"id":"L39","c":"C11","t":"Lesson 4: Cloud Deployment & CI/CD (Render / Railway / AWS)","skill":"Deploying 24/7 Live Public URL Demos for Clients","h":2.0,"url":"https://www.coursera.org/learn/aws-cloud-technical-essentials","note":""},{"id":"L40","c":"C12","t":"Lesson 1: Project Initiation & Writing the Project Charter","skill":"Defining Project Objectives, Scope & Stakeholders","h":4.0,"url":"https://www.coursera.org/specializations/engineering-project-management","note":""},{"id":"L41","c":"C12","t":"Lesson 2: Drafting the Statement of Work (SOW)","skill":"Preventing Scope Creep & Defining Boundaries","h":4.0,"url":"https://www.coursera.org/specializations/engineering-project-management","note":"Essential for client contracts & agreements"},{"id":"L42","c":"C12","t":"Lesson 3: Work Breakdown Structure (WBS) & Scheduling","skill":"Accurate Project Time & Effort Estimation","h":4.0,"url":"https://www.coursera.org/specializations/engineering-project-management","note":""},{"id":"L43","c":"C12","t":"Lesson 4: Cost Estimation, Pricing & Risk Management","skill":"Profitable Pricing for Software & AI Projects","h":4.0,"url":"https://www.coursera.org/specializations/engineering-project-management","note":""},{"id":"L44","c":"C13","t":"Lesson 1: Defining Hiring Needs & Writing Impactful Job Descriptions","skill":"Aligning Role Requirements with Business Objectives","h":3.0,"url":"https://www.coursera.org/learn/recruiting-hiring-onboarding-employees","note":"Prioritizing initial hires (Developer / Growth Marketer)"},{"id":"L45","c":"C13","t":"Lesson 2: Talent Sourcing & Candidate Scorecard Development","skill":"Resume Screening & Objective Evaluation Rubrics","h":3.0,"url":"https://www.coursera.org/learn/recruiting-hiring-onboarding-employees","note":"Designing technical & cultural assessment rubrics"},{"id":"L46","c":"C13","t":"Lesson 3: Conducting Behavioral & Technical Interviews","skill":"Effective Interviewing & Mitigating Hiring Bias","h":3.0,"url":"https://www.coursera.org/learn/recruiting-hiring-onboarding-employees","note":"Preventing costly hiring mistakes & bad hires"},{"id":"L47","c":"C13","t":"Lesson 4: Employee Onboarding & Integration Frameworks","skill":"Structuring 30-60-90 Day Ramp-Up Plans","h":3.0,"url":"https://www.coursera.org/learn/recruiting-hiring-onboarding-employees","note":"Building fast onboarding workflows for high productivity"},{"id":"L48","c":"C14","t":"Lesson 1: Business Model Design & B2B Sales Strategy","skill":"Defining Value Proposition & B2B Sales Funnels","h":3.0,"url":"https://www.coursera.org/learn/wharton-launching-the-venture","note":"Pricing software & custom AI solutions"},{"id":"L49","c":"C14","t":"Lesson 2: Agile Team Structuring, Freelancers & Commissions","skill":"Low-Overhead Team Models & Distribution Partnerships","h":3.0,"url":"https://www.coursera.org/learn/wharton-launching-the-venture","note":"Managing freelance agreements, incentives & commissions"},{"id":"L50","c":"C14","t":"Lesson 3: Cash Flow Management & Bootstrapping Operations","skill":"Runway Calculation, Burn Rate & Working Capital","h":3.0,"url":"https://www.coursera.org/learn/wharton-launching-the-venture","note":"Preserving liquidity & avoiding cash flow crunches"},{"id":"L51","c":"C14","t":"Lesson 4: Go-To-Market Execution & First Customer Acquisition","skill":"Launching Campaigns & Winning First 10 B2B Clients","h":3.0,"url":"https://www.coursera.org/learn/wharton-launching-the-venture","note":"Measuring KPIs & iterative client feedback loops"}],"projects":[{"id":"P1","track":"Zoho","t":"Zoho CRM 3-Tier Certifications (Admin, Consultant, Developer) + Partner Proposal Template","spec":"Pass official 3-Tier Zoho CRM Certifications (Admin, Consultant, Developer) and build a professional client proposal & SOW template.","stack":"Zoho CRM, Deluge, Widgets SDK, Project Management","link":""},{"id":"P2","track":"AI & SW Engineering","t":"Intelligent Client Inquiries Analyzer (Structured JSON API)","spec":"Production FastAPI service parsing client emails/inquiries into validated JSON for CRM storage.","stack":"Python, FastAPI, OpenAI / Claude API","link":""},{"id":"P3","track":"AI & SW Engineering","t":"Enterprise Knowledge Assistant (Corporate PDF RAG)","spec":"Production RAG pipeline ingesting enterprise policy & catalog PDFs with strict citation grounding.","stack":"Python, RAG, PostgreSQL + pgvector","link":""},{"id":"P4","track":"AI & SW Engineering","t":"Autonomous B2B Customer Support & Sales Agent","spec":"Multi-step AI agent querying RAG knowledge, validating data, and deciding next action with chat UX.","stack":"LangGraph / CrewAI, Chainlit / React","link":""},{"id":"P5","track":"AI & SW Engineering","t":"Full-Stack SaaS Product Cloud Deployment (Live Client Demo)","spec":"Deploying containerized full-stack application (frontend + API + database) to cloud with public URL.","stack":"Docker, AWS / Railway / Render","link":""}]}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const s=String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/[,،\s$]/g,'');const n=parseFloat(s);return isFinite(n)?n:0};
+const fmt=(n,d=1)=>Number(n||0).toLocaleString('ar-EG',{maximumFractionDigits:d});
+const dfmt=t=>new Date(t).toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'});
+const safeUrl=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
+const SEED=JSON.parse($('#seed').textContent);
+const TRACKS=[...new Set(SEED.courses.map(c=>c.track))];
+const TAR={'Zoho':'Zoho','AI & SW Engineering':'هندسة البرمجيات والـAI','Project Management':'إدارة المشاريع','Company Setup & Hiring':'تأسيس الشركة والتوظيف'};
+const tcol=t=>`var(--t${Math.max(TRACKS.indexOf(t),0)%4})`;
+const KEY='kowarsaty-v1';
+const fresh=()=>({v:1,s:{start:'2027-02-01',weekly:8,buffer:25},done:{},paid:{},pdone:{},plink:{},extra:[]});
+const norm=o=>{const f=fresh();o=Object.assign(f,o&&typeof o==='object'?o:{});o.s=Object.assign(fresh().s,o.s||{});['done','paid','pdone','plink'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!Array.isArray(o.extra))o.extra=[];return o};
+let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=fresh()}
+let filt='all',hideDone=false,undo=null,selC=null;const open=new Set();const wide=matchMedia('(min-width:900px)');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- model ---------- */
+const lessons=()=>SEED.lessons.concat(S.extra);
+const courseOf=id=>SEED.courses.find(c=>c.id===id);
+const cl=c=>lessons().filter(l=>l.c===c.id);
+const isDone=l=>!!S.done[l.id];
+function cstat(c){
+  const ls=cl(c),h=ls.reduce((a,l)=>a+num(l.h),0),dn=ls.filter(isDone),dh=dn.reduce((a,l)=>a+num(l.h),0),today=new Date().toISOString().slice(0,10);
+  const st=ls.length&&dn.length===ls.length?'done':dn.length?'prog':'none';
+  const late=st!=='done'&&c.end&&today>c.end?'late':st==='none'&&c.start&&today>c.start?'shouldstart':'';
+  return {ls,h,dn:dn.length,dh,pct:ls.length?dn.length/ls.length*100:0,st,late};
+}
+const ST={done:'خلص',prog:'شغالة فيه',none:'لسه مابدأش'};
+function nextLesson(){
+  const cs=SEED.courses.map(c=>({c,s:cstat(c)}));
+  const prog=cs.filter(x=>x.s.st==='prog').sort((a,b)=>a.c.start.localeCompare(b.c.start));
+  const pool=prog.length?prog:cs.filter(x=>x.s.st==='none').sort((a,b)=>a.c.start.localeCompare(b.c.start));
+  for(const x of pool){const l=x.s.ls.find(l=>!isDone(l));if(l)return l}
+  return null;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const all=lessons(),dn=all.filter(isDone),H=all.reduce((a,l)=>a+num(l.h),0),DH=dn.reduce((a,l)=>a+num(l.h),0),p=all.length?dn.length/all.length*100:0;
+  $('#pct').textContent=fmt(p,0)+'٪';
+  $('#pctSub').textContent=`خلصتي ${fmt(dn.length)} من ${fmt(all.length)} درس · ${fmt(DH)} من ${fmt(H)} ساعة`;
+  $('#map').innerHTML=SEED.courses.flatMap(c=>cl(c)).map(l=>{const c=courseOf(l.c);return `<button style="--c:${tcol(c.track)}" class="${isDone(l)?'d':''}" data-go="${esc(l.id)}" title="${esc(l.t)}" aria-label="${esc(l.t)}${isDone(l)?' (خلص)':''}"></button>`}).join('');
+  $('#legend').innerHTML=TRACKS.map(t=>`<span style="--c:${tcol(t)}"><i></i>${esc(TAR[t]||t)}</span>`).join('');
+
+  const n=nextLesson();
+  if(n){const c=courseOf(n.c),u=safeUrl(n.url||c.url);
+    $('#next').innerHTML=`<div class="kick">الدرس الجاي · ${fmt(n.h)} ساعة</div><h3 class="en" dir="auto">${esc(n.t)}</h3><p class="en" dir="auto">${esc(c.name)}</p><div class="row"><button class="btn pri" data-tog="${esc(n.id)}">خلصته ✓</button>${u?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">افتحي الكورس</a>`:''}</div>`}
+  else $('#next').innerHTML='<div class="kick">مبروك!</div><h3>خلصتي كل الدروس</h3><p>فاضل تقفلي المشاريع العملية.</p>';
+
+  const remH=H-DH,s=S.s,wk=Math.max(num(s.weekly),0.5),weeks=remH*(1+num(s.buffer)/100)/wk;
+  const base=Math.max(Date.now(),Date.parse(s.start)||Date.now()),fin=base+weeks*7*864e5;
+  const wkH=dn.filter(l=>Date.now()-S.done[l.id]<7*864e5).reduce((a,l)=>a+num(l.h),0);
+  const pd=SEED.projects.filter(x=>S.pdone[x.id]).length;
+  $('#stats').innerHTML=[
+    [fmt(remH)+' ساعة','فاضل مذاكرة'],
+    [`${fmt(wkH)} / ${fmt(wk)}`,'ساعات آخر ٧ أيام'],
+    [`${fmt(pd)} / ${fmt(SEED.projects.length)}`,'مشاريع عملية'],
+    [remH?dfmt(fin):'خلصتي!',remH?`التخرج المتوقع (${fmt(weeks)} أسبوع)`:'كل الدروس']
+  ].map(([a,b])=>`<div class="stat"><div class="num">${a}</div><small>${b}</small></div>`).join('');
+  $('#planNote').textContent=`بمعدل ${fmt(wk)} ساعة في الأسبوع وهامش ${fmt(s.buffer)}٪، الـ${fmt(remH)} ساعة اللي فاضلين محتاجين حوالي ${fmt(weeks)} أسبوع، يعني هتخلصي يوم ${dfmt(fin)}.`;
+
+  $('#tracks').innerHTML=TRACKS.map(t=>{const cs=SEED.courses.filter(c=>c.track===t),ls=cs.flatMap(cl),d=ls.filter(isDone).length,h=ls.reduce((a,l)=>a+num(l.h),0),pp=ls.length?d/ls.length*100:0;
+    return `<div class="tr" style="--c:${tcol(t)}"><div class="bh"><b>${esc(TAR[t]||t)}</b><span>${fmt(d)}/${fmt(ls.length)} درس · ${fmt(h)} ساعة</span></div><div class="trk"><i style="width:${pp}%"></i></div><div class="note">${fmt(cs.length)} كورس · ${fmt(pp,0)}٪ ${pp>=100?'· خلص ✓':d?'· شغالة فيه':'· لسه مابدأش'}</div></div>`}).join('');
+
+  const est=SEED.courses.reduce((a,c)=>a+num(c.cost),0),paid=SEED.courses.reduce((a,c)=>a+num(S.paid[c.id]??c.paid),0);
+  $('#budget').innerHTML=[[`${fmt(est,0)} $`,'التكلفة المتوقعة'],[`${fmt(paid,0)} $`,'دفعتي فعلًا'],[`${fmt(est-paid,0)} $`,est-paid>=0?'وفّرتي':'زيادة عن المتوقع'],[`${fmt(144,0)} + ${fmt(266,0)} $`,'Coursera Plus + امتحانات Zoho']].map(([a,b])=>`<div class="stat"><div class="num">${a}</div><small>${b}</small></div>`).join('');
+
+  $('#filt').innerHTML=[['all','الكل'],...TRACKS.map(t=>[t,TAR[t]||t])].map(([k,l])=>`<button class="chip" data-f="${esc(k)}" aria-pressed="${filt===k}">${esc(l)}</button>`).join('')+`<button class="chip" data-hide aria-pressed="${hideDone}">اخفي اللي خلص</button>`;
+  const lc=$('#courseList');
+  if(!lc.contains(document.activeElement)||document.activeElement.type==='checkbox'||document.activeElement.tagName==='SUMMARY'||document.activeElement.tagName==='BUTTON'){
+    const cs=SEED.courses.filter(c=>filt==='all'||c.track===filt).map(c=>({c,s:cstat(c)})).filter(x=>!(hideDone&&x.s.st==='done'));
+    const head=(c,s)=>{const late=s.late==='late'?'<span class="tag late">متأخر عن الخطة</span>':s.late==='shouldstart'?'<span class="tag late">المفروض بدأ</span>':'';
+      return `<div class="cname en" dir="auto">${esc(c.name)}</div><div class="cmeta"><span class="tag ${s.st}">${ST[s.st]}</span>${late}${fmt(s.dn)}/${fmt(s.ls.length)} درس · ${fmt(s.h)} ساعة</div><div class="trk"><i style="width:${s.pct}%"></i></div>`};
+    const body=(c,s)=>{const u=safeUrl(c.url);return `<div class="cbody">
+      <div class="info"><div class="en" dir="auto">${esc(c.provider)}</div><div class="en" dir="auto">${esc(c.priority)}</div>الخطة: <b>${c.start?dfmt(c.start):'—'}</b> لحد <b>${c.end?dfmt(c.end):'—'}</b><div class="en" dir="auto">${esc(c.notes)}</div>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">افتحي صفحة الكورس</a>`:''}
+      <div class="grid3" style="margin-top:8px"><div><label class="f">متوقع</label><input disabled value="${fmt(c.cost,0)} $"></div><div><label class="f" for="pd-${esc(c.id)}">دفعت ($)</label><input id="pd-${esc(c.id)}" data-paid="${esc(c.id)}" inputmode="decimal" value="${num(S.paid[c.id]??c.paid)||''}" placeholder="٠"></div></div></div>
+      ${s.ls.map(l=>`<label class="ls${isDone(l)?' d':''}" id="row-${esc(l.id)}"><input type="checkbox" data-tog="${esc(l.id)}"${isDone(l)?' checked':''}><div><div class="lt en" dir="auto">${esc(l.t)}</div><small>${fmt(l.h)} ساعة${isDone(l)?' · خلصتيه '+dfmt(S.done[l.id]):''}</small>${l.skill?`<small class="en" dir="auto">${esc(l.skill)}</small>`:''}${l.note?`<small class="en" dir="auto">${esc(l.note)}</small>`:''}</div>${l.x?`<button class="x" data-dell="${esc(l.id)}" aria-label="امسحي الدرس">×</button>`:''}</label>`).join('')}
+      <form class="addl" data-add="${esc(c.id)}"><input name="t" placeholder="ضيفي درس للكورس ده" aria-label="اسم الدرس"><input name="h" inputmode="decimal" placeholder="ساعات" aria-label="عدد الساعات"><button class="btn">ضيفي</button></form></div>`};
+    if(!cs.length)lc.innerHTML='<p class="empty">مفيش كورسات هنا.</p>';
+    else if(wide.matches){
+      if(!cs.some(x=>x.c.id===selC))selC=(cs.find(x=>x.s.st==='prog')||cs.find(x=>x.s.st==='none')||cs[0]).c.id;
+      const old=lc.querySelector('.clist'),st=old?old.scrollTop:0,cur=cs.find(x=>x.c.id===selC);
+      lc.innerHTML=`<div class="cview"><div class="clist">${cs.map(({c,s})=>`<button class="citem" data-sel="${esc(c.id)}" aria-current="${c.id===selC}" style="--c:${tcol(c.track)}">${head(c,s)}</button>`).join('')}</div><div class="cpanel" style="--c:${tcol(cur.c.track)}">${head(cur.c,cur.s)}${body(cur.c,cur.s)}</div></div>`;
+      lc.querySelector('.clist').scrollTop=st;
+    }else lc.innerHTML=cs.map(({c,s})=>`<details class="course" data-c="${esc(c.id)}" style="--c:${tcol(c.track)}"${open.has(c.id)?' open':''}><summary>${head(c,s)}</summary>${body(c,s)}</details>`).join('');
+  }
+
+  const pl=$('#projList');
+  if(!pl.contains(document.activeElement)||document.activeElement.type==='checkbox'){
+    pl.innerHTML=SEED.projects.map(x=>{const d=!!S.pdone[x.id],lk=S.plink[x.id]||x.link||'',u=safeUrl(lk);
+      return `<div class="proj${d?' d':''}" style="--c:${tcol(x.track)}"><label class="ls${d?' d':''}"><input type="checkbox" data-ptog="${esc(x.id)}"${d?' checked':''}><div><div class="lt en" dir="auto">${esc(x.t)}</div><small>${esc(TAR[x.track]||x.track)}${d?' · خلص '+dfmt(S.pdone[x.id]):''}</small></div></label>
+      <p class="note en" dir="auto" style="margin:8px 0 0">${esc(x.spec)}</p><div class="stack">${String(x.stack||'').split(',').map(t=>`<span class="tag en" dir="ltr">${esc(t.trim())}</span>`).join('')}</div>
+      <label class="f" for="pl-${esc(x.id)}">لينك الديمو${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">افتحيه</a>`:''}</label><input id="pl-${esc(x.id)}" data-plink="${esc(x.id)}" dir="ltr" value="${esc(lk)}" placeholder="https://"></div>`}).join('');
+  }
+  document.querySelectorAll('[data-s]').forEach(i=>{if(i!==document.activeElement)i.value=S.s[i.dataset.s]});
+}
+
+/* ---------- toast ---------- */
+function toast(msg,kind='',act=null,ms=4000){const t=$('#toast');$('#tMsg').textContent=msg;t.className='on '+kind;$('#tBtn').hidden=!act;undo=act;clearTimeout(toast.t);toast.t=setTimeout(()=>{t.className='';undo=null},ms)}
+$('#tBtn').addEventListener('click',()=>{if(undo){undo();undo=null}$('#toast').className=''});
+
+/* ---------- actions ---------- */
+function toggle(id){
+  const l=lessons().find(x=>x.id===id);if(!l)return;
+  if(S.done[id]){delete S.done[id];save();return}
+  S.done[id]=Date.now();const c=courseOf(l.c),s=cstat(c);save();
+  if(s.st==='done')toast(`مبروك! خلصتي كورس «${c.name}» كله 🎉`,'win',()=>{delete S.done[id];save()},6000);
+  else toast(`برافو! فاضل ${fmt(s.ls.length-s.dn)} درس في الكورس ده`,'win',()=>{delete S.done[id];save()});
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tog]');
+  if(t&&t.tagName==='BUTTON'){toggle(t.dataset.tog);return}
+  const g=e.target.closest('[data-go]');
+  if(g){const l=lessons().find(x=>x.id===g.dataset.go);if(!l)return;open.add(l.c);selC=l.c;filt='all';hideDone=false;location.hash='#courses';render();setTimeout(()=>{const r=document.getElementById('row-'+l.id);if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash')}},60);return}
+  const sc=e.target.closest('[data-sel]');if(sc){selC=sc.dataset.sel;render();const p=$('.cpanel');if(p&&p.getBoundingClientRect().top<0)p.scrollIntoView({block:'start'});return}
+  const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;render();return}
+  if(e.target.closest('[data-hide]')){hideDone=!hideDone;render();return}
+  const d=e.target.closest('[data-dell]');
+  if(d){e.preventDefault();const i=S.extra.findIndex(x=>x.id===d.dataset.dell);if(i<0)return;const [l]=S.extra.splice(i,1);const was=S.done[l.id];delete S.done[l.id];save();toast('اتمسح الدرس','',()=>{S.extra.splice(i,0,l);if(was)S.done[l.id]=was;save()})}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('input[type=checkbox][data-tog]')){toggle(t.dataset.tog);return}
+  if(t.matches('[data-ptog]')){const id=t.dataset.ptog;if(S.pdone[id])delete S.pdone[id];else{S.pdone[id]=Date.now();toast('مشروع جديد في البورتفوليو! 👏','win')}save();return}
+  if(t.matches('[data-plink]')){S.plink[t.dataset.plink]=t.value.trim().slice(0,300);t.blur();save();return}
+  if(t.matches('[data-paid]')){S.paid[t.dataset.paid]=Math.max(num(t.value),0);t.blur();save();return}
+  if(t.matches('[data-s]')){const k=t.dataset.s;if(k==='start'){if(/^\d{4}-\d{2}-\d{2}$/.test(t.value))S.s.start=t.value}else if(k==='weekly')S.s.weekly=Math.max(num(t.value),0.5)||8;else S.s.buffer=Math.min(Math.max(num(t.value),0),200);t.blur();save()}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.course')){d.open?open.add(d.dataset.c):open.delete(d.dataset.c)}},true);
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-add]');if(!f)return;e.preventDefault();const t=f.t.value.trim().slice(0,140),h=num(f.h.value);if(!t){f.t.focus();return}
+  S.extra.push({id:'X'+Date.now().toString(36),c:f.dataset.add,t,h:h||1,skill:'',url:'',note:'',x:1});f.reset();f.t.blur();save();toast('اتضاف الدرس')});
+
+/* ---------- backup ---------- */
+$('#dlBk').addEventListener('click',()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kowarsaty-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+$('#copyBk').addEventListener('click',async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('اتنسخت النسخة الاحتياطية')}catch(e){$('#imp').value=t;$('#imp').select();toast('انسخي النص من الخانة تحت')}});
+$('#impFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;$('#imp').value=await f.text();e.target.value='';$('#doImp').click()});
+$('#doImp').addEventListener('click',()=>{try{const o=JSON.parse($('#imp').value);if(!o||typeof o.done!=='object')throw 0;const old=S;S=norm(o);$('#imp').value='';save();toast('اتسترجع التقدم','',()=>{S=old;save()})}catch(e){toast('النص ده مش نسخة احتياطية سليمة')}});
+let armed=0;$('#reset').addEventListener('click',e=>{if(Date.now()-armed>4000){armed=Date.now();e.target.textContent='دوسي تاني للتأكيد';setTimeout(()=>{e.target.textContent='صفّري التقدم'},4000);return}
+  const old=S;S=fresh();save();e.target.textContent='صفّري التقدم';armed=0;toast('اتصفّر التقدم','',()=>{S=old;save()},8000)});
+
+/* ---------- routing ---------- */
+const views=['home','courses','projects','setup'];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';views.forEach(x=>{$('#v-'+x).hidden=x!==v});
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));if(!open.size||h!=='courses')window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+wide.addEventListener('change',render);
+route();render();
+}
+</script>
+</body>
+</html>
