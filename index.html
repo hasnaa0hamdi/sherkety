@@ -236,6 +236,11 @@ details.course>div{padding:0 14px 14px}
   <h2>الادخار</h2>
   <div class="grid2" id="saveBox"></div>
 
+  <h2>تكاليف المذاكرة</h2>
+  <p class="note">سعر امتحان المسؤول من صفحة زوهو عندك. سعر الاستشاري والمطوّر هيظهروا بعد ما تخلّصي امتحان المسؤول، اكتبيهم هنا، ولحد ما تكتبيهم الحسبة ماشية بسعر الأول كتقدير.</p>
+  <div class="grid3" id="feeIn"></div>
+  <div class="scroll"><table id="feeT"></table></div>
+
   <h2>توزيعة الـ150 ألف لحد يوم الإطلاق</h2>
   <div class="scroll"><table id="allocT"></table></div>
 
@@ -319,8 +324,9 @@ function forecast(A,deals){
 
 /* ---------- state ---------- */
 const KEY='kowarsaty-v2';
-const fresh=()=>({v:2,done:{},saved:{p:0,c:0},act:{},asm:{},sc:'متوسط',cap:8,log:[]});
-const norm=o=>{const f=fresh();o=Object.assign(f,o&&typeof o==='object'?o:{});['done','saved','act','asm'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!SC[o.sc])o.sc='متوسط';if(!Array.isArray(o.log))o.log=[];o.cap=num(o.cap)||8;return o};
+const FEES0={t1:3200,t2:'',t3:'',cmo:24,cm:4};
+const fresh=()=>({v:2,done:{},saved:{p:0,c:0},act:{},asm:{},sc:'متوسط',cap:8,log:[],fees:Object.assign({},FEES0)});
+const norm=o=>{const f=fresh();o=Object.assign(f,o&&typeof o==='object'?o:{});['done','saved','act','asm'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!SC[o.sc])o.sc='متوسط';if(!Array.isArray(o.log))o.log=[];o.fees=Object.assign({},FEES0,o.fees&&typeof o.fees==='object'?o.fees:{});o.cap=num(o.cap)||8;return o};
 let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=fresh()}
 const A=()=>Object.assign({},ASM0,S.asm);
 let pf='all',cf='all',undo=null;
@@ -346,8 +352,12 @@ const mHours=m=>mItems(m).filter(i=>!i.opt&&i.h).reduce((a,i)=>a+i.h,0);
 /* ---------- task html ---------- */
 function taskHTML(it,opts={}){
   const u=safeUrl(it.url),d=isD(it);
-  return `<label class="task${d?' d':''}" id="t-${esc(it.id)}" style="--c:var(--k-${esc(it.k)})"><input type="checkbox" data-tog="${esc(it.id)}"${d?' checked':''}><div><div class="tt">${opts.noTag?'':`<span class="tag">${KT[it.k]}</span>`}${esc(it.t)}</div>${it.en?`<div class="en">${esc(it.en)}</div>`:''}<small>${it.h?(logH(it.id)?`ذاكرتي ${fmt(logH(it.id),1)} من ${fmt(it.h)} ساعة`:fmt(it.h)+' ساعة'):''}${it.h&&opts.month?' · ':''}${opts.month?mName(it.m):''}${it.opt?' · اختياري':''}</small>${it.d&&!opts.short?`<small>${esc(it.d)}</small>`:''}${u?`<small><a href="${esc(u)}" target="_blank" rel="noopener">افتحي اللينك</a></small>`:''}</div></label>`;
+  return `<label class="task${d?' d':''}" id="t-${esc(it.id)}" style="--c:var(--k-${esc(it.k)})"><input type="checkbox" data-tog="${esc(it.id)}"${d?' checked':''}><div><div class="tt">${opts.noTag?'':`<span class="tag">${KT[it.k]}</span>`}${esc(it.t)}</div>${it.en?`<div class="en">${esc(it.en)}</div>`:''}<small>${it.h?(logH(it.id)?`ذاكرتي ${fmt(logH(it.id),1)} من ${fmt(it.h)} ساعة`:fmt(it.h)+' ساعة'):''}${it.h&&opts.month?' · ':''}${opts.month?mName(it.m):''}${it.opt?' · اختياري':''}</small>${it.d&&!opts.short?`<small>${esc(it.d)}</small>`:''}${it.fee?`<small>رسوم الامتحان: ${num(S.fees[it.fee])?fmt(num(S.fees[it.fee]))+' جنيه':'لسه ماكتبتيهاش، اكتبيها في صفحة الفلوس'}</small>`:''}${u?`<small><a href="${esc(u)}" target="_blank" rel="noopener">افتحي اللينك</a></small>`:''}</div></label>`;
 }
+
+function studyCost(){const f=S.fees,t1=num(f.t1),t2=num(f.t2),t3=num(f.t3),usd=A().usd;
+  const cour=num(f.cmo)*num(f.cm)*usd,z2=t2||t1,z3=t3||t1,zoho=t1+z2+z3,retake=Math.max(t1,t2,t3),total=cour+zoho+retake;
+  return {cour,t1,z2,z3,est2:!t2,est3:!t3,zoho,retake,total,goal:Math.ceil(total/500)*500}}
 
 /* ---------- render ---------- */
 function render(){
@@ -360,8 +370,8 @@ function render(){
 
   const st=SIT.filter(i=>!i.opt),stH=st.reduce((a,i)=>a+(i.h||0),0),stD=(S.log||[]).reduce((a,l)=>a+num(l.h),0),wkH=(S.log||[]).filter(l=>daysAgo(l.d)<7).reduce((a,l)=>a+num(l.h),0);
   const ex=core.filter(i=>i.k==='exam'),pr=core.filter(i=>i.k==='project');
-  const sv=(num(S.saved.p)+num(S.saved.c))/175000*100;
-  $('#stats').innerHTML=[[`${fmt(stD,1)} / ${fmt(stH)}`,'ساعات المذاكرة'],[`${fmt(ex.filter(isD).length)} / ${fmt(ex.length)}`,'شهادات زوهو'],[`${fmt(pr.filter(isD).length)} / ${fmt(pr.length)}`,'المشاريع'],[`${fmt(sv)}٪`,'الادخار (175 ألف)']].map(([a,b])=>`<div class="stat"><div class="num">${a}</div><small>${b}</small></div>`).join('');
+  const SC0=studyCost(),sv=(num(S.saved.p)+num(S.saved.c))/(150000+SC0.goal)*100;
+  $('#stats').innerHTML=[[`${fmt(stD,1)} / ${fmt(stH)}`,'ساعات المذاكرة'],[`${fmt(ex.filter(isD).length)} / ${fmt(ex.length)}`,'شهادات زوهو'],[`${fmt(pr.filter(isD).length)} / ${fmt(pr.length)}`,'المشاريع'],[`${fmt(sv)}٪`,`الادخار (${fmt((150000+SC0.goal)/1000,1)} ألف)`]].map(([a,b])=>`<div class="stat"><div class="num">${a}</div><small>${b}</small></div>`).join('');
 
   const pre=nowKey()<MONTHS[0],its=mItems(ck),h=mHours(ck);
   $('#now').innerHTML=`<div class="kick">${pre?'أول شهر في الخطة':'الشهر ده'} · ${fmt(h)} ساعة مذاكرة${h?` (حوالي ${fmt(h/4.3,1)} في الأسبوع)`:''}</div><h3 style="font-size:24px;margin:4px 0 8px">${esc(mName(ck))}</h3>${its.map(i=>taskHTML(i,{short:1})).join('')||'<p>مفيش مهام الشهر ده.</p>'}<div class="row"><a class="btn sm" style="border-color:#fff;color:#fff" href="#plan" data-month="${ck}">كل تفاصيل الشهر</a></div>`;
@@ -392,7 +402,7 @@ function render(){
     const cs=SIT.filter(i=>(sf==='all'||trOf(i.id)===sf)&&!(hideD&&isD(i)));
     const head=i=>{const s2=cStat(i);return `<div class="cname">${esc(i.t)}</div>${i.en?`<div class="en">${esc(i.en)}</div>`:''}<div class="cmeta"><span class="st ${s2.st}">${CST[s2.st]}</span>${s2.late?'<span class="st late">متأخر عن الخطة</span>':''}${i.opt?'<span class="st">اختياري</span>':''}${fmt(s2.h,1)} من ${fmt(i.h)} ساعة · ${esc(mName(i.m))}</div><div class="trk"><i style="width:${s2.p}%"></i></div>`};
     const body=i=>{const u=safeUrl(i.url),ss=(S.log||[]).filter(l=>l.c===i.id).sort((a,b)=>b.d.localeCompare(a.d));
-      return `${i.d?`<p class="note" style="margin:10px 0 0">${esc(i.d)}</p>`:''}${u?`<p style="margin:8px 0 0"><a href="${esc(u)}" target="_blank" rel="noopener">افتحي اللينك</a></p>`:''}
+      return `${i.d?`<p class="note" style="margin:10px 0 0">${esc(i.d)}</p>`:''}${i.fee?`<p class="note" style="margin:6px 0 0"><b>رسوم الامتحان:</b> ${num(S.fees[i.fee])?fmt(num(S.fees[i.fee]))+' جنيه':'لسه ماكتبتيهاش، اكتبيها في صفحة الفلوس'}</p>`:''}${u?`<p style="margin:8px 0 0"><a href="${esc(u)}" target="_blank" rel="noopener">افتحي اللينك</a></p>`:''}
       <div class="quick"><span class="note" style="align-self:center">سجّلي النهارده:</span>${[0.5,1,2].map(h=>`<button class="btn sm" data-qh="${esc(i.id)}" data-h="${h}">+${fmt(h,1)} ساعة</button>`).join('')}</div>
       <label class="task${isD(i)?' d':''}" style="--c:var(--k-${esc(i.k)});margin-top:8px"><input type="checkbox" data-tog="${esc(i.id)}"${isD(i)?' checked':''}><div><div class="tt">${i.k==='exam'?'نجحت في الامتحان':i.k==='project'?'المشروع خلص واتنشر':'خلصت الكورس'}</div></div></label>
       <div style="margin-top:6px"><b style="font-size:14px">الجلسات (${fmt(ss.length)})</b>${ss.length?ss.map(l=>`<div class="sess"><span>${fmt(num(l.h),1)} ساعة <small>· ${esc(new Date(l.d+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</small></span><button class="x" data-dlog="${esc(l.id)}" aria-label="امسحي الجلسة">×</button></div>`).join(''):'<p class="note">لسه ماسجلتيش ساعات هنا.</p>'}</div>`};
@@ -419,8 +429,14 @@ function renderMoney(){
   const a=A(),al=alloc(a);
   const sb=$('#saveBox');
   if(!sb.contains(document.activeElement)){
-    sb.innerHTML=[['p','للمذاكرة (قبل فبراير 2027)',25000],['c','للشركة (قبل أكتوبر 2027)',150000]].map(([k,l,t])=>{const v=num(S.saved[k]),p=Math.min(v/t*100,100);return `<div class="card"><div class="kick">${l}</div><div class="num" style="font-size:24px;font-weight:700">${fmt(v)} <small class="note">من ${fmt(t)}</small></div><div class="trk"><i style="width:${p}%"></i></div><label class="f" for="sv-${k}">حوّشتي كام لحد دلوقتي؟</label><input id="sv-${k}" data-save="${k}" inputmode="numeric" value="${v||''}" placeholder="٠"></div>`}).join('');
+    sb.innerHTML=[['p','للمذاكرة (قبل فبراير 2027)',studyCost().goal],['c','للشركة (قبل أكتوبر 2027)',150000]].map(([k,l,t])=>{const v=num(S.saved[k]),p=Math.min(v/t*100,100);return `<div class="card"><div class="kick">${l}</div><div class="num" style="font-size:24px;font-weight:700">${fmt(v)} <small class="note">من ${fmt(t)}</small></div><div class="trk"><i style="width:${p}%"></i></div><label class="f" for="sv-${k}">حوّشتي كام لحد دلوقتي؟</label><input id="sv-${k}" data-save="${k}" inputmode="numeric" value="${v||''}" placeholder="٠"></div>`}).join('');
   }
+  const fc=studyCost(),fi=$('#feeIn');
+  if(!fi.contains(document.activeElement))fi.innerHTML=[['t1','امتحان المسؤول (جنيه)'],['t2','امتحان الاستشاري (جنيه)'],['t3','امتحان المطوّر (جنيه)'],['cmo','كورسيرا في الشهر (دولار)'],['cm','عدد شهور كورسيرا']].map(([k,l])=>`<div><label class="f" for="fee-${k}">${l}</label><input id="fee-${k}" data-fee="${k}" inputmode="decimal" value="${S.fees[k]===''?'':num(S.fees[k])}" placeholder="${k==='t2'||k==='t3'?'اكتبي السعر لما يظهر':''}"></div>`).join('');
+  $('#feeT').innerHTML=`<tr><th>البند</th><th class="n">بالجنيه</th></tr>`+[
+    [`كورسيرا: ${fmt(num(S.fees.cm))} شهور × ${fmt(num(S.fees.cmo))} دولار`,fc.cour],
+    ['امتحان المسؤول',fc.t1],[`امتحان الاستشاري${fc.est2?' (تقدير بسعر الأول)':''}`,fc.z2],[`امتحان المطوّر${fc.est3?' (تقدير بسعر الأول)':''}`,fc.z3],
+    ['احتياطي لو احتجتي تعيدي امتحان',fc.retake]].map(([l,v])=>`<tr><td>${l}</td><td class="n">${fmt(v)}</td></tr>`).join('')+`<tr class="tot"><td>الإجمالي (هدف ادخار المذاكرة: ${fmt(fc.goal)})</td><td class="n">${fmt(fc.total)}</td></tr>`;
   $('#allocT').innerHTML=`<tr><th>البند</th><th class="n">المبلغ</th></tr>`+[['تسجيل الشركة (أكتوبر 2027)',al.reg],['موقع وإعلانات البداية (نوفمبر)',al.site],['ديسمبر: المبيعات + تأمينات + محاسب + أدوات',al.dec],['يناير: المبيعات + التسويق + تأمينات + محاسب + أدوات',al.jan]].map(([l,v])=>`<tr><td>${l}</td><td class="n">${fmt(v)}</td></tr>`).join('')+`<tr class="tot"><td>الفلوس اللي معاكي يوم الإطلاق (منهم 20 ألف احتياطي)</td><td class="n">${fmt(al.cash)}</td></tr>`;
   $('#scChips').innerHTML=Object.keys(SC).map(k=>`<button class="chip" data-sc="${esc(k)}" aria-pressed="${S.sc===k}">${esc(k)}</button>`).join('');
   const f=forecast(a,SC[S.sc]);
@@ -459,6 +475,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.matches('[data-tog]')){const id=t.dataset.tog;if(S.done[id])delete S.done[id];else{S.done[id]=Date.now();const it=ITEMS.find(i=>i.id===id);const m=it&&it.m;save();if(m&&mPct(m)>=100)toast(`خلصتي كل مهام ${mName(m)}!`,'win');else toast('برافو ✓','win',()=>{delete S.done[id];save()});return}save();return}
+  if(t.matches('[data-fee]')){const k=t.dataset.fee;S.fees[k]=t.value.trim()===''&&(k==='t2'||k==='t3')?'':Math.max(num(t.value),0);t.blur();save();return}
   if(t.matches('[data-save]')){S.saved[t.dataset.save]=Math.max(num(t.value),0);t.blur();save();return}
   if(t.matches('[data-asm]')){const k=t.dataset.asm,v=num(t.value);if(v>=0)S.asm[k]=v;t.blur();save();return}
   if(t.matches('[data-act]')){const m=t.dataset.act,f=t.dataset.f;S.act[m]=S.act[m]||{};if(t.value.trim()==='')delete S.act[m][f];else S.act[m][f]=num(t.value);t.blur();save();return}

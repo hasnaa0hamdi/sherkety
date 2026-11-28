@@ -6,35 +6,40 @@ window.PLAN = {
     {id:'c1', m:'2027-02', k:'course', t:'أساسيات التعامل مع الموديلات برمجيًا', en:'Building with the Claude API', h:15, url:'https://anthropic.skilljar.com/claude-with-the-anthropic-api', d:'إعداد أدوات التطوير، وإعدادات الموديل، والتعامل مع الصور والنصوص، والرد أول بأول، واستخدام الأدوات، وأنماط تصميم الأنظمة. حوالي 9 ساعات فيها 67 درس، ومجاني بشهادة.'},
     {id:'c2', m:'2027-02', k:'course', t:'واجهة دردشة سريعة ببايثون', en:'Chainlit', h:3, d:'مكتبة بتعمل شاشة دردشة لمشاريعك من غير ما تحتاجي رياكت.'},
     {id:'p1', m:'2027-02', k:'project', t:'مشروع ١: محلل استفسارات العملاء', h:10, d:'نظام بياخد إيميلات العملاء ويرجعها بيانات منظمة تدخل على زوهو. انشريه على سيرفر في الآخر.'},
-    {id:'f1', m:'2027-02', k:'finance', t:'افتحي هدفين ادخار في «مصروفي»: 25 ألف للمذاكرة، و150 ألف للشركة قبل أكتوبر'},
-    {id:'f2', m:'2027-02', k:'finance', t:'اشترَكي في كورسيرا (شهري، أو سنوي لو لقيتي عرض)', url:'https://www.coursera.org/courseraplus'},
+    {id:'f1', m:'2027-02', k:'finance', t:'افتحي هدفين ادخار في «مصروفي»: المذاكرة (الرقم في صفحة الفلوس)، و150 ألف للشركة قبل أكتوبر'},
     {id:'mk1', m:'2027-02', k:'marketing', t:'ابدئي تكتبي على لينكدإن عن شغلك في زوهو والذكاء الاصطناعي، مرة أو اتنين في الأسبوع'},
     // 2027-03
-    {id:'e1', m:'2027-03', k:'exam', t:'امتحان زوهو للمسؤول (الأدمن)', en:'Zoho CRM Certified Administrator', h:15, url:'https://www.zoho.com/spark/training-certification.html', d:'أونلاين بمراقبة بالفيديو. بخبرتك راجعي المنهج وادخلي الامتحان على طول.'},
+    {id:'e1', fee:'t1', m:'2027-03', k:'exam', t:'امتحان زوهو للمسؤول (الأدمن)', en:'Zoho CRM Certified Administrator', h:15, url:'https://www.zoho.com/spark/training-certification.html', d:'أونلاين بمراقبة بالفيديو. بخبرتك راجعي المنهج وادخلي الامتحان على طول.'},
     {id:'c3', m:'2027-03', k:'course', t:'مقدمة بروتوكول ربط الأدوات', en:'Introduction to MCP', h:3, url:'https://www.anthropic.com/learn', d:'ده البروتوكول اللي زوهو بنت عليه خادم الربط بتاعها، وهو أساس شغل أغسطس ونوفمبر. مجاني.'},
     {id:'pt1', m:'2027-03', k:'partner', t:'ابعتي لفريق شهادات زوهو: فيه شهادة ذكاء اصطناعي؟ ورسوم الامتحانات في مصر كام؟', d:'الإيميل: certifications@zohocorp.com'},
     // 2027-04
+    {id:'cs1', m:'2027-04', k:'finance', t:'اشتركي في كورسيرا شهر، أول ما تبدئي كورس السلسلة', url:'https://www.coursera.org/courseraplus', d:'السعر 24 دولار في الشهر من الموقع. جربي الأول السعر من تطبيق الأندرويد، ممكن يطلع أرخص.'},
     {id:'c4', m:'2027-04', k:'course', t:'استرجاع المعلومات من المستندات وتقييم الإجابات', en:'AI Engineering: Building and Deploying AI Applications Series', h:20, url:'https://www.coursera.org/series/ai-engineering-building-deploying-ai-applications', d:'سلسلة كبيرة. خدي منها كورسات الاسترجاع والتقييم بس، مش السلسلة كلها.'},
     // 2027-05
     {id:'p2', m:'2027-05', k:'project', t:'مشروع ٢: مساعد المعرفة للشركات', h:15, d:'بيجاوب من ملفات الشركة وسياساتها. انشريه على سيرفر.'},
     {id:'c5', m:'2027-05', k:'course', t:'تأسيس الشركات الناشئة', en:'Entrepreneurship 2: Launching your Start-Up', h:10, url:'https://www.coursera.org/learn/wharton-launching-startup', d:'التفكير الرشيق والمنتج الأولي، واختيار الاسم والعلامة التجارية، والأشكال القانونية للشركات.'},
     {id:'co1', m:'2027-05', k:'company', t:'اسم الشركة، وقائمة الخدمات، وطريقة التسعير', d:'ماتحطيش كلمة «زوهو» في اسم الشركة أو الدومين.'},
+    {id:'cs2', m:'2027-05', k:'finance', t:'آخر الشهر: الغي اشتراك كورسيرا قبل ما يتجدد', d:'يونيو مافيهوش كورسات على كورسيرا. الاشتراك بيتجدد في نفس اليوم اللي اشتركتي فيه، فالغيه قبلها بيوم أو اتنين.'},
     // 2027-06
-    {id:'e2', m:'2027-06', k:'exam', t:'امتحان زوهو للاستشاري', en:'Zoho CRM Certified Consultant', h:20, url:'https://www.zoho.com/spark/training-certification.html'},
+    {id:'e2', fee:'t2', m:'2027-06', k:'exam', t:'امتحان زوهو للاستشاري', en:'Zoho CRM Certified Consultant', h:20, url:'https://www.zoho.com/spark/training-certification.html'},
     // 2027-07
+    {id:'cs3', m:'2027-07', k:'finance', t:'اشتركي في كورسيرا تاني (كورس الوكلاء وكورس إدارة المشاريع)', url:'https://www.coursera.org/courseraplus'},
     {id:'c6', m:'2027-07', k:'course', t:'الوكلاء الذكية وفرق الوكلاء', en:'Agentic AI with LangGraph, CrewAI, AutoGen and BeeAI', h:12, url:'https://www.coursera.org/learn/agentic-ai-with-langgraph-crewai-autogen-and-beeai', d:'سير عمل للوكلاء بمبادئ التصميم الصحيحة، وفرق وكلاء ليها مهام وأدوات خاصة.'},
     {id:'c7', m:'2027-07', k:'course', t:'إدارة المشاريع: التخطيط والنطاق والتكلفة (الكورس الأول بس)', en:'Engineering Project Management', h:10, url:'https://www.coursera.org/specializations/engineering-project-management', d:'اللي هتحتاجيه في عروض الأسعار ونطاق العمل مع العملاء.'},
+    {id:'cs4', m:'2027-07', k:'finance', t:'آخر الشهر: الغي اشتراك كورسيرا قبل ما يتجدد', d:'أغسطس وسبتمبر مافيهمش كورسات على كورسيرا.'},
     // 2027-08
     {id:'c8', m:'2027-08', k:'course', t:'وكلاء زيا وخادم الربط بتاع زوهو (تطبيق عملي)', en:'Zia Agent Studio + Zoho MCP', h:15, url:'https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/zoho-mcp-help-documentation', d:'أداة بناء الوكلاء فيها أكتر من 700 إجراء جاهز، وخادم الربط بيفتح تطبيقات زوهو للوكلاء. أهم شهر في الخطة، لأنه المكان اللي خبرتك في زوهو والذكاء الاصطناعي بيتقابلوا فيه.'},
     {id:'c9', m:'2027-08', k:'course', t:'أساسيات جافاسكريبت (لو مش بتعرفيها)', h:6, opt:1, d:'مطلوبة لجزء الإضافات في امتحان المطوّر. اختياري.'},
     {id:'co2', m:'2027-08', k:'company', t:'جهزي أوراق التأسيس، واختاري برنامج المحاسبة (زوهو بوكس أحسن ليكي)'},
     // 2027-09
-    {id:'e3', m:'2027-09', k:'exam', t:'امتحان زوهو للمطوّر', en:'Zoho CRM Certified Developer', h:25, url:'https://www.zoho.com/spark/training-certification.html'},
+    {id:'e3', fee:'t3', m:'2027-09', k:'exam', t:'امتحان زوهو للمطوّر', en:'Zoho CRM Certified Developer', h:25, url:'https://www.zoho.com/spark/training-certification.html'},
     // 2027-10
+    {id:'cs5', m:'2027-10', k:'finance', t:'اشتركي في كورسيرا تاني (كورس التوظيف)', url:'https://www.coursera.org/courseraplus'},
     {id:'c10', m:'2027-10', k:'course', t:'التوظيف والتعيين', en:'Recruiting, Hiring, and Onboarding Employees', h:12, url:'https://www.coursera.org/learn/recruiting-hiring-onboarding-employees'},
     {id:'co3', m:'2027-10', k:'company', t:'تسجيل شركة الشخص الواحد', d:'رسوم حوالي 3 آلاف جنيه. الحد الأدنى لرأس المال ألف جنيه، والباقي يفضل فلوس تشغيل.'},
     {id:'co4', m:'2027-10', k:'company', t:'السجل التجاري والبطاقة الضريبية والتسجيل في الفاتورة الإلكترونية', d:'الفاتورة الإلكترونية شرط عشان تستفيدي من النظام الضريبي المبسط.'},
     {id:'co5', m:'2027-10', k:'company', t:'امسكي حسابات الشركة بنفسك على برنامج المحاسبة', d:'ولما ييجي ميعاد إقرار، اطلبي مساعدة من محاسب فريلانسر.'},
+    {id:'cs6', m:'2027-10', k:'finance', t:'آخر الشهر: الغي اشتراك كورسيرا نهائيًا', d:'ده آخر كورس على كورسيرا في الخطة.'},
     // 2027-11
     {id:'p3', m:'2027-11', k:'project', t:'مشروع ٣: وكيل ذكي شغال على زوهو من خلال خادم الربط', h:20, d:'أقوى حاجة في البورتفوليو. اعملي منه فيديو عرض قصير.'},
     {id:'mk2', m:'2027-11', k:'marketing', t:'موقع الشركة + 3 دراسات حالة من المشاريع', d:'الميزانية: 10 آلاف للموقع وإعلانات البداية.'},
