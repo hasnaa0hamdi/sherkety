@@ -1,7 +1,7 @@
 {
-  "name": "كورساتي",
-  "short_name": "كورساتي",
-  "description": "متابعة الكورسات والدروس",
+  "name": "شركتي",
+  "short_name": "شركتي",
+  "description": "خطة الشركة والمذاكرة",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./#home",
@@ -30,8 +30,8 @@
   ],
   "shortcuts": [
     {
-      "name": "الكورسات",
-      "url": "./#courses",
+      "name": "الخطة",
+      "url": "./#plan",
       "icons": [
         {
           "src": "icon-192.png",
@@ -40,8 +40,8 @@
       ]
     },
     {
-      "name": "المشاريع",
-      "url": "./#projects",
+      "name": "الفلوس",
+      "url": "./#money",
       "icons": [
         {
           "src": "icon-192.png",
