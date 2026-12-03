@@ -15,12 +15,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: هادي ومنظم، زي دفتر خطة على المكتب
-   IDEA: تقويم 17 شهر من فبراير 2027 لحد يونيو 2028، كل شهر بيتملّى لما مهامه تخلص
+   IDEA: تقويم 19 شهر من ديسمبر 2026 لحد يونيو 2028، كل شهر بيتملّى لما مهامه تخلص
    PICTURE: شريط الشهور الكبير تحت العدّاد التنازلي للإطلاق
    COLOUR and TYPE: أبيض وأسود وأزرق #2a5cff، ولون لكل نوع مهمة؛ Readex Pro + IBM Plex Sans Arabic
    LAYOUT: قائمة جانبية على اللابتوب، وعمود واحد على الموبايل */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f14);--ink:light-dark(#12141a,#eef0f5);--mut:light-dark(#646a78,#9aa1b0);--line:light-dark(#e6e8ee,#232733);--card:light-dark(#f4f6fa,#171a22);--acc:#2a5cff;--ok:light-dark(#0e8a5f,#3fcf8e);--bad:light-dark(#c2410c,#ff8a4c);
-  --k-course:#2a5cff;--k-exam:#e8412c;--k-project:#0e9f6e;--k-company:light-dark(#12141a,#cfd3dc);--k-partner:#d9480f;--k-marketing:#c98a00;--k-hiring:#0b8793;--k-sales:#b5179e;--k-finance:#8a6d1d}
+  --k-course:#2a5cff;--k-exam:#e8412c;--k-project:#0e9f6e;--k-company:light-dark(#12141a,#cfd3dc);--k-partner:#d9480f;--k-marketing:#c98a00;--k-hiring:#0b8793;--k-sales:#b5179e;--k-finance:#8a6d1d;--k-ops:#5b4bd6;--k-me:#d6336c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
@@ -129,6 +129,25 @@ details.course>div{padding:0 14px 14px}
 #toast{position:fixed;inset-inline:12px;bottom:calc(74px + env(safe-area-inset-bottom));margin:0 auto;max-width:520px;background:#12141a;color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:15px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s;z-index:6}
 #toast.on{transform:none;opacity:1;pointer-events:auto}#toast.win{background:var(--ok)}
 #toast button{flex:none;min-height:38px;background:none;border:1.5px solid currentColor;color:inherit;border-radius:10px;padding:0 12px;font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:start;border-top:1px solid var(--line);padding:4px 0}
+.lrow:first-of-type{border-top:0}
+.lrow .task{border:0}
+.lcost{padding-top:10px}
+.lcost .f{margin:0 0 4px}
+.lcost input{min-height:38px;font-size:15px}
+.lcost small{display:block;color:var(--mut);font-size:12px;margin-top:3px}
+.gcard{border:1.5px solid var(--line);border-radius:18px;padding:6px 16px 8px;margin-top:12px}
+.alert{border:1.5px solid var(--bad);border-radius:18px;padding:14px 16px;margin-top:14px}
+.alert h3{color:var(--bad);margin-bottom:4px}
+.seg{display:flex;gap:6px;margin-top:0}
+.seg button{flex:1}
+.capf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.capf .full{grid-column:1/-1}
+.led{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.led:first-child{border-top:0}
+.led b{font:700 16px "Readex Pro",sans-serif;white-space:nowrap}
+.led small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:600px){.lrow{grid-template-columns:minmax(0,1fr)}.lcost{padding:0 36px 10px 0}.tabs a{font-size:11.5px;text-align:center;line-height:1.25}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:8px 5px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:900px){
@@ -142,7 +161,7 @@ details.course>div{padding:0 14px 14px}
   .wrap{max-width:1240px;margin:0;margin-inline-start:230px;padding:8px clamp(28px,3.5vw,56px) 56px}
   .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:start}
   .hero-now{margin-top:0}
-  .months{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .months{grid-template-columns:repeat(10,minmax(0,1fr))}
   .stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}
   .cview{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
   .clist{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-inline-end:4px}
@@ -159,7 +178,7 @@ details.course>div{padding:0 14px 14px}
 <section id="v-home">
   <div class="two" style="padding-top:22px">
     <div>
-      <div class="kick">خطة الشركة: من فبراير 2027 لحد يونيو 2028</div>
+      <div class="kick">خطة الشركة: من ديسمبر 2026 لحد يونيو 2028</div>
       <div class="big" id="count"></div>
       <div class="sub" id="countSub"></div>
       <div class="months" id="months" aria-label="شهور الخطة"></div>
@@ -232,6 +251,38 @@ details.course>div{padding:0 14px 14px}
   <div id="compList"></div>
 </section>
 
+<section id="v-launch" hidden>
+  <h2>مهام الافتتاح</h2>
+  <p class="note">كل اللي لازم يبقى جاهز قبل فبراير 2028. التكاليف تقريبية، وتقدري تعدّليها. لما تدفعي حاجة، سجّليها في «رأس المال» واربطيها بالمهمة.</p>
+  <div class="stats four" id="lStats"></div>
+  <div id="lAlert"></div>
+  <div class="chips" id="lfilt" role="group" aria-label="المجموعة" style="margin-top:14px"></div>
+  <div id="lList"></div>
+</section>
+
+<section id="v-capital" hidden>
+  <h2>رأس مال شركتي</h2>
+  <p class="note">فلوس الشركة بس: اللي بتحوّشيه ليها، واللي بتصرفيه عليها. مصاريفك الشخصية مكانها «مصروفي»، وتكاليف المذاكرة في صفحة الفلوس.</p>
+  <div class="stats four" id="capStats"></div>
+  <div class="two st2" style="margin-top:8px">
+    <div><h2>سجّلي حركة</h2>
+      <form class="card" id="capForm" autocomplete="off">
+        <div class="seg" role="group" aria-label="نوع الحركة"><button type="button" class="chip" data-ct="in">حوّشت</button><button type="button" class="chip" data-ct="out">صرفت</button></div>
+        <div class="capf" style="margin-top:6px">
+          <div><label class="f" for="cpA">المبلغ (جنيه)</label><input id="cpA" inputmode="decimal" placeholder="5000"></div>
+          <div><label class="f" for="cpD">التاريخ</label><input id="cpD" type="date"></div>
+          <div class="full" id="cpCatW"><label class="f" for="cpC">البند</label><select id="cpC"></select></div>
+          <div class="full" id="cpTW"><label class="f" for="cpT">مرتبطة بمهمة افتتاح؟ (اختياري)</label><select id="cpT"></select></div>
+          <div class="full"><label class="f" for="cpN">ملاحظة (اختياري)</label><input id="cpN" placeholder="مثلًا: رسوم السجل التجاري"></div>
+        </div>
+        <div class="row"><button class="btn pri" id="cpSubmit">سجّلي</button></div>
+      </form></div>
+    <div><h2>المصاريف حسب البند</h2><div class="scroll"><table id="capCat"></table></div></div>
+  </div>
+  <h2>كل الحركات</h2>
+  <div class="card" id="capList"></div>
+</section>
+
 <section id="v-money" hidden>
   <h2>الادخار</h2>
   <div class="grid2" id="saveBox"></div>
@@ -280,7 +331,7 @@ details.course>div{padding:0 14px 14px}
 
 <nav class="tabs" aria-label="التنقل">
   <div class="brand"><img src="icon-192.png" alt="" width="34" height="34"><span>شركتي</span></div>
-  <a href="#home">الرئيسية</a><a href="#plan">الخطة</a><a href="#study">المذاكرة</a><a href="#company">الشركة</a><a href="#money">الفلوس</a><a href="#setup">الإعدادات</a>
+  <a href="#home">الرئيسية</a><a href="#plan">الخطة</a><a href="#study">المذاكرة</a><a href="#launch">الافتتاح</a><a href="#company">الشركة</a><a href="#capital">رأس المال</a><a href="#money">الفلوس</a><a href="#setup">الإعدادات</a>
 </nav>
 <div id="toast" role="status" aria-live="polite"><span id="tMsg"></span><button id="tBtn" hidden>تراجعي</button></div>
 
@@ -294,9 +345,9 @@ const fmt=(n,d=0)=>Number(n||0).toLocaleString('ar-EG',{maximumFractionDigits:d}
 const k1=n=>fmt(n/1000,1);
 const safeUrl=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
 const P=window.PLAN,ITEMS=P.items,OPT=P.optional;
-const KT={course:'مذاكرة',exam:'امتحان زوهو',project:'مشروع',company:'الشركة',partner:'شراكة زوهو',marketing:'تسويق',hiring:'توظيف',sales:'مبيعات',finance:'فلوس'};
+const KT={course:'مذاكرة',exam:'امتحان زوهو',project:'مشروع',company:'الشركة',partner:'شراكة زوهو',marketing:'تسويق',hiring:'توظيف',sales:'مبيعات',finance:'فلوس',ops:'تشغيل',me:'قرار شخصي'};
 const STUDY=['course','exam','project'];
-const MONTHS=(()=>{const a=[];let y=2027,m=2;while(y<2028||(y===2028&&m<=6)){a.push(y+'-'+String(m).padStart(2,'0'));m++;if(m>12){m=1;y++}}return a})();
+const MONTHS=(()=>{const a=[];let [y,m]=P.start.split('-').map(Number);const [ey,em]=P.end.split('-').map(Number);while(y<ey||(y===ey&&m<=em)){a.push(y+'-'+String(m).padStart(2,'0'));m++;if(m>12){m=1;y++}}return a})();
 const mName=k=>{const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('ar-EG',{month:'long',year:'numeric'})};
 const mShort=k=>{const [y,m]=k.split('-').map(Number);return [new Date(y,m-1,1).toLocaleDateString('ar-EG',{month:'short'}),fmt(y%100)]};
 const nowKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
@@ -325,8 +376,8 @@ function forecast(A,deals){
 /* ---------- state ---------- */
 const KEY='kowarsaty-v2';
 const FEES0={t1:3200,t2:'',t3:'',cmo:24,cm:4};
-const fresh=()=>({v:2,done:{},saved:{p:0,c:0},act:{},asm:{},sc:'متوسط',cap:8,log:[],fees:Object.assign({},FEES0)});
-const norm=o=>{const f=fresh();o=Object.assign(f,o&&typeof o==='object'?o:{});['done','saved','act','asm'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!SC[o.sc])o.sc='متوسط';if(!Array.isArray(o.log))o.log=[];o.fees=Object.assign({},FEES0,o.fees&&typeof o.fees==='object'?o.fees:{});o.cap=num(o.cap)||8;return o};
+const fresh=()=>({v:2,done:{},saved:{p:0,c:0},act:{},asm:{},sc:'متوسط',cap:8,log:[],fees:Object.assign({},FEES0),cl:[],lc:{},mig:{}});
+const norm=o=>{const f=fresh();o=Object.assign(f,o&&typeof o==='object'?o:{});['done','saved','act','asm'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!SC[o.sc])o.sc='متوسط';if(!Array.isArray(o.log))o.log=[];o.fees=Object.assign({},FEES0,o.fees&&typeof o.fees==='object'?o.fees:{});o.cap=num(o.cap)||8;if(!Array.isArray(o.cl))o.cl=[];['lc','mig'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!o.mig.c3){o.done.c3=o.done.c3||Date.now();o.mig.c3=1}if(!o.mig.cap){if(num(o.saved.c)>0&&!o.cl.length)o.cl.push({id:'C0',t:'in',a:num(o.saved.c),d:new Date().toISOString().slice(0,10),n:'اللي كان متسجل قبل كده'});o.mig.cap=1}return o};
 let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=fresh()}
 const A=()=>Object.assign({},ASM0,S.asm);
 let pf='all',cf='all',undo=null;
@@ -336,7 +387,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 
 const isD=it=>!!S.done[it.id];
 const core=ITEMS.filter(i=>!i.opt);
-const TRK={ai:['الذكاء الاصطناعي','var(--k-course)',['c1','c2','c3','c4','c6','c8','c9']],zoho:['شهادات زوهو والشراكة','var(--k-exam)',['e1','e2','e3','pt3']],biz:['البيزنس والشركة','var(--k-hiring)',['c5','c7','c10']],proj:['المشاريع','var(--k-project)',['p1','p2','p3']]};
+const TRK={ai:['الذكاء الاصطناعي','var(--k-course)',['c1','c2','c3','c4','c6','c8','c9']],zoho:['شهادات زوهو والشراكة','var(--k-exam)',['e1','e2','e3','pt3']],biz:['البيزنس والشركة','var(--k-hiring)',['c5','c7','c10']],proj:['المشاريع','var(--k-project)',['p1','p2','p3','p3b','p3c']]};
 const trOf=id=>Object.keys(TRK).find(t=>TRK[t][2].includes(id));
 const SIT=ITEMS.filter(i=>i.h&&trOf(i.id));
 const logH=id=>(S.log||[]).filter(l=>l.c===id).reduce((a,l)=>a+num(l.h),0);
@@ -370,7 +421,7 @@ function render(){
 
   const st=SIT.filter(i=>!i.opt),stH=st.reduce((a,i)=>a+(i.h||0),0),stD=(S.log||[]).reduce((a,l)=>a+num(l.h),0),wkH=(S.log||[]).filter(l=>daysAgo(l.d)<7).reduce((a,l)=>a+num(l.h),0);
   const ex=core.filter(i=>i.k==='exam'),pr=core.filter(i=>i.k==='project');
-  const SC0=studyCost(),sv=(num(S.saved.p)+num(S.saved.c))/(150000+SC0.goal)*100;
+  const SC0=studyCost(),sv=(num(S.saved.p)+capSum('in'))/(150000+SC0.goal)*100;
   $('#stats').innerHTML=[[`${fmt(stD,1)} / ${fmt(stH)}`,'ساعات المذاكرة'],[`${fmt(ex.filter(isD).length)} / ${fmt(ex.length)}`,'شهادات زوهو'],[`${fmt(pr.filter(isD).length)} / ${fmt(pr.length)}`,'المشاريع'],[`${fmt(sv)}٪`,`الادخار (${fmt((150000+SC0.goal)/1000,1)} ألف)`]].map(([a,b])=>`<div class="stat"><div class="num">${a}</div><small>${b}</small></div>`).join('');
 
   const pre=nowKey()<MONTHS[0],its=mItems(ck),h=mHours(ck);
@@ -385,7 +436,7 @@ function render(){
     return `<div class="month${m===ck?' cur':''}" id="m-${m}"><div class="mh"><h3>${esc(mName(m))}${m==='2028-02'?' · الإطلاق':''}</h3><span class="${over?'over':''}">${h?`${fmt(h)} ساعة · ${fmt(wk,1)} في الأسبوع`:'مفيش مذاكرة'} · ${fmt(mPct(m))}٪</span></div>${li.map(i=>taskHTML(i)).join('')}</div>`}).join('');
 
   // study
-  $('#studyNote').textContent=`الخطة حوالي ${fmt(stH)} ساعة على 10 شهور، يعني حوالي ${fmt(stH/43,1)} ساعة في الأسبوع. الحد الأقصى بتاعك ${fmt(S.cap)} ساعات.`;
+  const sm=[...new Set(st.map(i=>i.m))].sort(),nM=MONTHS.indexOf(sm[sm.length-1])-MONTHS.indexOf(sm[0])+1;$('#studyNote').textContent=`الخطة حوالي ${fmt(stH)} ساعة على ${fmt(nM)} شهر (من ${mName(sm[0])} لحد ${mName(sm[sm.length-1])})، يعني حوالي ${fmt(stH/(nM*4.33),1)} ساعة في الأسبوع. الحد الأقصى بتاعك ${fmt(S.cap)} ساعات.`;
   const cDone=st.filter(isD).length;
   $('#studyStats').innerHTML=[[`${fmt(stD,1)} / ${fmt(stH)}`,'ساعات ذاكرتيها'],[`${fmt(wkH,1)} / ${fmt(S.cap)}`,'آخر 7 أيام'],[`${fmt(cDone)} / ${fmt(st.length)}`,'كورسات وامتحانات ومشاريع خلصت'],[`${fmt(stH?stD/stH*100:0)}٪`,'من ساعات الخطة']].map(([x,y])=>`<div class="stat"><div class="num">${x}</div><small>${y}</small></div>`).join('');
   const lf=$('#logForm');
@@ -417,19 +468,64 @@ function render(){
   $('#optList').innerHTML=OPT.map(i=>{const u=safeUrl(i.url);return `<div class="study" style="--c:var(--mut)"><div class="tt"><span class="tag" style="--c:var(--mut)">${KT[i.k]}</span>${esc(i.t)}</div>${i.en?`<div class="en">${esc(i.en)}</div>`:''}<p>${esc(i.d)}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">اللينك</a>`:''}</p></div>`}).join('');
 
   // company
-  const ck2=['company','partner','marketing','hiring','sales','finance'];
+  const ck2=['company','partner','marketing','hiring','sales','finance','ops','me'];
   $('#cfilt').innerHTML=[['all','الكل'],...ck2.map(k=>[k,KT[k]])].map(([k,l])=>`<button class="chip" data-cf="${k}" aria-pressed="${cf===k}">${l}</button>`).join('');
   $('#compList').innerHTML=MONTHS.map(m=>{const li=mItems(m).filter(i=>ck2.includes(i.k)&&(cf==='all'||i.k===cf));if(!li.length)return '';return `<div class="month${m===ck?' cur':''}"><div class="mh"><h3>${esc(mName(m))}</h3></div>${li.map(i=>taskHTML(i)).join('')}</div>`}).join('');
 
-  renderMoney();
+  renderLaunch();renderCapital();renderMoney();
   if(document.activeElement!==$('#sCap'))$('#sCap').value=S.cap;
+}
+
+/* ---------- launch tasks + capital ---------- */
+const G={me:'قرارات شخصية',legal:'الورق الرسمي',contracts:'العقود',money:'الفلوس',brand:'الهوية والتسويق',sales:'المبيعات',zoho:'نظام زوهو الداخلي',ops:'التشغيل والتقنية',team:'الفريق'};
+const LI=ITEMS.filter(i=>i.g);
+const PER={m:'في الشهر',y:'في السنة'};
+const CC=['تسجيل وورق رسمي','عقود ومحامي','هوية وموقع وتسويق','أدوات واشتراكات','الشريك الذكي','مرتبات وتأمينات','ضرايب ومحاسب','أجهزة','تانية'];
+const lCost=i=>S.lc[i.id]!=null?num(S.lc[i.id]):num(i.c);
+const capSum=t=>S.cl.filter(x=>x.t===t).reduce((a,x)=>a+num(x.a),0);
+const capBal=()=>capSum('in')-capSum('out');
+const paidFor=id=>S.cl.filter(x=>x.t==='out'&&x.k===id).reduce((a,x)=>a+num(x.a),0);
+let lf='all',lHide=false,cType='in';
+
+function renderLaunch(){
+  const done=LI.filter(isD).length,one=LI.filter(i=>i.per!=='m').reduce((a,i)=>a+lCost(i),0),mon=LI.filter(i=>i.per==='m').reduce((a,i)=>a+lCost(i),0),paid=S.cl.filter(x=>x.t==='out'&&x.k&&LI.some(i=>i.id===x.k)).reduce((a,x)=>a+num(x.a),0);
+  $('#lStats').innerHTML=[[`${fmt(done)} / ${fmt(LI.length)}`,'مهمة خلصت'],[fmt(one),'تكاليف مرة واحدة بالجنيه (تقريبي)'],[fmt(mon),'مصاريف شهرية لما تبدأ'],[fmt(paid),'اتدفع لحد دلوقتي']].map(([a,b])=>`<div class="stat"><div class="num">${a}</div><small>${b}</small></div>`).join('');
+  const crit=['l1','l2','co1'].map(id=>ITEMS.find(i=>i.id===id)).filter(i=>i&&!isD(i));
+  $('#lAlert').innerHTML=crit.length?`<div class="alert"><h3>حاجات ماتنسيهاش</h3><p class="note" style="margin:0">دول الأخطر، لأن حاجات كتير مستنياهم.</p>${crit.map(i=>taskHTML(i,{month:1})).join('')}</div>`:'';
+  $('#lfilt').innerHTML=[['all','الكل'],...Object.entries(G)].map(([k,l])=>`<button class="chip" data-lf="${k}" aria-pressed="${lf===k}">${esc(l)}</button>`).join('')+`<button class="chip" data-lhide aria-pressed="${lHide}">اخفي اللي خلص</button>`;
+  const ll=$('#lList');if(ll.contains(document.activeElement)&&document.activeElement.matches('input:not([type=checkbox])'))return;
+  ll.innerHTML=Object.entries(G).filter(([g])=>lf==='all'||lf===g).map(([g,l])=>{const all=LI.filter(i=>i.g===g),li=all.filter(i=>!(lHide&&isD(i))).sort((a,b)=>a.m.localeCompare(b.m));if(!li.length)return '';
+    const c1=all.filter(i=>i.per!=='m').reduce((a,i)=>a+lCost(i),0),cm=all.filter(i=>i.per==='m').reduce((a,i)=>a+lCost(i),0);
+    return `<div class="gcard"><div class="mh"><h3>${esc(l)}</h3><span>${fmt(all.filter(isD).length)} من ${fmt(all.length)}${c1?` · ${fmt(c1)} جنيه`:''}${cm?` · ${fmt(cm)} في الشهر`:''}</span></div>${li.map(i=>{const c=lCost(i),pd=paidFor(i.id),ch=S.lc[i.id]!=null&&i.c!=null&&num(S.lc[i.id])!==i.c;
+      return `<div class="lrow">${taskHTML(i,{month:1})}<div class="lcost"><label class="f" for="lc-${esc(i.id)}">التكلفة${i.per?' '+PER[i.per]:''}</label><input id="lc-${esc(i.id)}" data-lc="${esc(i.id)}" inputmode="numeric" value="${S.lc[i.id]!=null||i.c?c:''}" placeholder="ببلاش"><small>${pd?`اتدفع ${fmt(pd)}`:''}${pd&&ch?' · ':''}${ch?`التقدير الأصلي ${fmt(i.c)}`:''}</small></div></div>`}).join('')}</div>`}).join('')||'<p class="note">مفيش حاجة هنا.</p>';
+}
+
+function renderCapital(){
+  const ins=capSum('in'),outs=capSum('out'),bal=ins-outs;
+  $('#capStats').innerHTML=[[fmt(ins),'حوّشتي للشركة'],[fmt(outs),'صرفتي على الشركة'],[`<span class="${bal<0?'neg':''}">${fmt(bal)}</span>`,'الرصيد دلوقتي'],[`${fmt(Math.min(ins/150000*100,100))}٪`,'من هدف الـ150 ألف']].map(([a,b])=>`<div class="stat"><div class="num">${a}</div><small>${b}</small></div>`).join('');
+  document.querySelectorAll('[data-ct]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ct===cType));
+  $('#cpCatW').hidden=$('#cpTW').hidden=cType!=='out';
+  $('#cpSubmit').textContent=cType==='out'?'سجّلي المصروف':'سجّلي اللي حوّشتيه';
+  const f=$('#capForm');
+  if(!f.contains(document.activeElement)||document.activeElement.matches('button')){
+    const c=$('#cpC').value,t=$('#cpT').value;
+    $('#cpC').innerHTML=CC.map(x=>`<option${x===c?' selected':''}>${esc(x)}</option>`).join('');
+    $('#cpT').innerHTML=`<option value="">لأ</option>`+Object.entries(G).map(([g,l])=>`<optgroup label="${esc(l)}">${LI.filter(i=>i.g===g).map(i=>`<option value="${esc(i.id)}"${i.id===t?' selected':''}>${esc(i.t)}</option>`).join('')}</optgroup>`).join('');
+    if(!$('#cpD').value)$('#cpD').value=todayISO();
+  }
+  const byC={};S.cl.filter(x=>x.t==='out').forEach(x=>{const k=x.c||'تانية';byC[k]=(byC[k]||0)+num(x.a)});
+  const rows=Object.entries(byC).sort((a,b)=>b[1]-a[1]);
+  $('#capCat').innerHTML=rows.length?`<tr><th>البند</th><th class="n">بالجنيه</th></tr>`+rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${fmt(v)}</td></tr>`).join('')+`<tr class="tot"><td>الإجمالي</td><td class="n">${fmt(outs)}</td></tr>`:'<tr><td class="note">لسه مفيش مصاريف.</td></tr>';
+  const L=[...S.cl].sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id));
+  $('#capList').innerHTML=L.length?L.map(x=>{const it=x.k&&ITEMS.find(i=>i.id===x.k);return `<div class="led"><div><b class="${x.t==='in'?'pos':'neg'}">${x.t==='in'?'+':'−'}${fmt(num(x.a))}</b><small>${esc(new Date(x.d+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}))} · ${x.t==='in'?'ادخار':esc(x.c||'تانية')}${x.n?' · '+esc(x.n):''}${it?' · مهمة: '+esc(it.t):''}</small></div><button class="x" data-dcl="${esc(x.id)}" aria-label="امسحي الحركة">×</button></div>`}).join(''):'<p class="note">لسه ماسجلتيش حاجة. أول ما تحوّشي مبلغ للشركة، سجّليه هنا.</p>';
 }
 
 function renderMoney(){
   const a=A(),al=alloc(a);
   const sb=$('#saveBox');
   if(!sb.contains(document.activeElement)){
-    sb.innerHTML=[['p','للمذاكرة (قبل فبراير 2027)',studyCost().goal],['c','للشركة (قبل أكتوبر 2027)',150000]].map(([k,l,t])=>{const v=num(S.saved[k]),p=Math.min(v/t*100,100);return `<div class="card"><div class="kick">${l}</div><div class="num" style="font-size:24px;font-weight:700">${fmt(v)} <small class="note">من ${fmt(t)}</small></div><div class="trk"><i style="width:${p}%"></i></div><label class="f" for="sv-${k}">حوّشتي كام لحد دلوقتي؟</label><input id="sv-${k}" data-save="${k}" inputmode="numeric" value="${v||''}" placeholder="٠"></div>`}).join('');
+    const t1=studyCost().goal,v1=num(S.saved.p),v2=capSum('in');
+    sb.innerHTML=`<div class="card"><div class="kick">للمذاكرة</div><div class="num" style="font-size:24px;font-weight:700">${fmt(v1)} <small class="note">من ${fmt(t1)}</small></div><div class="trk"><i style="width:${Math.min(v1/t1*100,100)}%"></i></div><label class="f" for="sv-p">حوّشتي كام لحد دلوقتي؟</label><input id="sv-p" data-save="p" inputmode="numeric" value="${v1||''}" placeholder="٠"></div><div class="card"><div class="kick">للشركة (قبل أكتوبر 2027)</div><div class="num" style="font-size:24px;font-weight:700">${fmt(v2)} <small class="note">من ${fmt(150000)}</small></div><div class="trk"><i style="width:${Math.min(v2/150000*100,100)}%"></i></div><p class="note">بيتحسب لوحده من صفحة «رأس المال». فاضل معاكي ${fmt(capBal())} جنيه بعد المصاريف.</p><a class="btn sm" href="#capital">افتحي رأس المال</a></div>`;
   }
   const fc=studyCost(),fi=$('#feeIn');
   if(!fi.contains(document.activeElement))fi.innerHTML=[['t1','امتحان المسؤول (جنيه)'],['t2','امتحان الاستشاري (جنيه)'],['t3','امتحان المطوّر (جنيه)'],['cmo','كورسيرا في الشهر (دولار)'],['cm','عدد شهور كورسيرا']].map(([k,l])=>`<div><label class="f" for="fee-${k}">${l}</label><input id="fee-${k}" data-fee="${k}" inputmode="decimal" value="${S.fees[k]===''?'':num(S.fees[k])}" placeholder="${k==='t2'||k==='t3'?'اكتبي السعر لما يظهر':''}"></div>`).join('');
@@ -462,6 +558,10 @@ $('#tBtn').addEventListener('click',()=>{if(undo){undo();undo=null}$('#toast').c
 /* ---------- events ---------- */
 function goMonth(m){location.hash='#plan';pf='all';render();setTimeout(()=>{const el=document.getElementById('m-'+m);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})},60)}
 document.addEventListener('click',e=>{
+  const lf2=e.target.closest('[data-lf]');if(lf2){lf=lf2.dataset.lf;render();return}
+  if(e.target.closest('[data-lhide]')){lHide=!lHide;render();return}
+  const ct=e.target.closest('[data-ct]');if(ct){cType=ct.dataset.ct;render();$('#cpA').focus();return}
+  const dc=e.target.closest('[data-dcl]');if(dc){e.preventDefault();const i=S.cl.findIndex(x=>x.id===dc.dataset.dcl);if(i<0)return;const [x]=S.cl.splice(i,1);save();toast('اتمسحت الحركة','',()=>{S.cl.splice(i,0,x);save()});return}
   const mb=e.target.closest('[data-month]');if(mb){e.preventDefault();goMonth(mb.dataset.month);return}
   const p=e.target.closest('[data-pf]');if(p){pf=p.dataset.pf;render();return}
   const c=e.target.closest('[data-cf]');if(c){cf=c.dataset.cf;render();return}
@@ -476,6 +576,7 @@ document.addEventListener('change',e=>{
   const t=e.target;
   if(t.matches('[data-tog]')){const id=t.dataset.tog;if(S.done[id])delete S.done[id];else{S.done[id]=Date.now();const it=ITEMS.find(i=>i.id===id);const m=it&&it.m;save();if(m&&mPct(m)>=100)toast(`خلصتي كل مهام ${mName(m)}!`,'win');else toast('برافو ✓','win',()=>{delete S.done[id];save()});return}save();return}
   if(t.matches('[data-fee]')){const k=t.dataset.fee;S.fees[k]=t.value.trim()===''&&(k==='t2'||k==='t3')?'':Math.max(num(t.value),0);t.blur();save();return}
+  if(t.matches('[data-lc]')){const id=t.dataset.lc;if(t.value.trim()==='')delete S.lc[id];else S.lc[id]=Math.max(num(t.value),0);t.blur();save();return}
   if(t.matches('[data-save]')){S.saved[t.dataset.save]=Math.max(num(t.value),0);t.blur();save();return}
   if(t.matches('[data-asm]')){const k=t.dataset.asm,v=num(t.value);if(v>=0)S.asm[k]=v;t.blur();save();return}
   if(t.matches('[data-act]')){const m=t.dataset.act,f=t.dataset.f;S.act[m]=S.act[m]||{};if(t.value.trim()==='')delete S.act[m][f];else S.act[m][f]=num(t.value);t.blur();save();return}
@@ -484,6 +585,11 @@ document.addEventListener('change',e=>{
 function addLog(id,h,d){const it=ITEMS.find(i=>i.id===id);if(!it||!(h>0)){$('#lgH').focus();return}
   const l={id:'L'+Date.now().toString(36),c:id,h:Math.min(h,24),d:/^\d{4}-\d{2}-\d{2}$/.test(d)?d:todayISO()};S.log.push(l);selC=id;openC.add(id);save();
   const tot=logH(id);toast(tot>=it.h&&!isD(it)?`كده ذاكرتي ${fmt(tot,1)} ساعة، يعني وصلتي الساعات المخططة. علّمي عليه لو خلص.`:`اتسجل ${fmt(h,1)} ساعة · ${it.t}`,'win',()=>{S.log=S.log.filter(x=>x.id!==l.id);save()},5000)}
+$('#capForm').addEventListener('submit',e=>{e.preventDefault();const a=num($('#cpA').value);if(!(a>0)){$('#cpA').focus();return}
+  const d=$('#cpD').value,x={id:'C'+Date.now().toString(36),t:cType,a,d:/^\d{4}-\d{2}-\d{2}$/.test(d)?d:todayISO(),n:$('#cpN').value.trim().slice(0,120)};
+  if(cType==='out'){x.c=$('#cpC').value;if($('#cpT').value)x.k=$('#cpT').value}
+  S.cl.push(x);$('#cpA').value='';$('#cpN').value='';$('#cpT').value='';document.activeElement.blur();save();
+  toast(cType==='in'?`اتسجل ${fmt(a)} جنيه ادخار · الرصيد ${fmt(capBal())}`:`اتسجل مصروف ${fmt(a)} جنيه · الرصيد ${fmt(capBal())}`,'win',()=>{S.cl=S.cl.filter(y=>y.id!==x.id);save()},5000)});
 $('#logForm').addEventListener('submit',e=>{e.preventDefault();addLog($('#lgC').value,num($('#lgH').value),$('#lgD').value);$('#lgH').value='';$('#lgH').blur()});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.course')){d.open?openC.add(d.dataset.c):openC.delete(d.dataset.c)}},true);
 wide.addEventListener('change',render);
@@ -498,7 +604,7 @@ let armed=0;$('#reset').addEventListener('click',e=>{if(Date.now()-armed>4000){a
   const old=S;S=fresh();save();e.target.textContent='صفّري كل حاجة';armed=0;toast('اتصفّر كل حاجة','',()=>{S=old;save()},8000)});
 
 /* ---------- routing ---------- */
-const views=['home','plan','study','company','money','setup'];
+const views=['home','plan','study','launch','company','capital','money','setup'];
 function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';views.forEach(x=>{$('#v-'+x).hidden=x!==v});
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));window.scrollTo(0,0);
   if(v==='plan'){const el=document.getElementById('m-'+curKey());if(el&&nowKey()>MONTHS[0])setTimeout(()=>el.scrollIntoView({block:'start'}),30)}}
