@@ -147,6 +147,7 @@ details.course>div{padding:0 14px 14px}
 .led:first-child{border-top:0}
 .led b{font:700 16px "Readex Pro",sans-serif;white-space:nowrap}
 .led small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:600px){.tabs{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs a{flex:1 0 54px}}
 @media(max-width:600px){.lrow{grid-template-columns:minmax(0,1fr)}.lcost{padding:0 36px 10px 0}.tabs a{font-size:11.5px;text-align:center;line-height:1.25}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:8px 5px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -169,7 +170,23 @@ details.course>div{padding:0 14px 14px}
   .two.st2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   #toast{inset-inline-start:250px;bottom:24px}
   #v-setup{max-width:760px}
+  .icards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 }
+.iadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.icard{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:12px;border-inline-start:5px solid var(--ic,var(--line))}
+.icards .icard{margin-top:0}
+.icard h3{margin:0;font-size:17px}
+.icard .ih{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.icard .iq{color:var(--mut);font-size:14px;margin:6px 0 0}
+.icard .im{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.icard .im select{width:auto;min-height:36px;font-size:14px}
+.icard details{margin-top:8px}
+.icard summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:600;min-height:36px;display:flex;align-items:center}
+.icard textarea.ar,.iadd textarea{direction:rtl;font-size:14px;min-height:64px}
+.icard .if{margin-top:8px}
+.pill{font-size:12.5px;padding:3px 10px;border-radius:12px;background:var(--card);color:var(--mut);white-space:nowrap}
+.pill.main{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:600}
+
 </style>
 </head>
 <body>
@@ -317,6 +334,25 @@ details.course>div{padding:0 14px 14px}
   <div class="scroll"><table id="actT"></table></div>
 </section>
 
+<section id="v-ideas" hidden>
+  <h2>بنك أفكار المنتجات</h2>
+  <p class="note">أفكار لمنتج خاص بيكي بعد ما الشركة تستقر: بعيد عن زوهو والعمولات، وفيه ذكاء اصطناعي بتكلفة معقولة. أي فكرة تيجي في بالك، ضيفيها هنا على طول، والتفاصيل تكمّليها بعدين.</p>
+  <form class="card iadd" id="ideaForm" autocomplete="off">
+    <div><label class="f" for="idT">فكرة جديدة</label><input id="idT" placeholder="مثلًا: نظام حجوزات لمراكز الجيم"></div>
+    <button class="btn pri">ضيفي</button>
+  </form>
+  <div class="stats four" id="iStats" style="margin-top:14px"></div>
+  <div class="chips" id="ifilt" role="group" aria-label="نوع الفكرة" style="margin-top:14px"></div>
+  <div id="iList"></div>
+  <details class="box" style="margin-top:20px"><summary>إزاي أحكم على أي فكرة</summary><div class="info"><ul>
+    <li><b>مشكلة واحدة موجعة</b>، مش نظام شامل.</li>
+    <li><b>جمهور محدد</b> تقدري توصليله بسهولة.</li>
+    <li><b>إنتي فاهمة المشكلة</b> من شغلك أو حياتك.</li>
+    <li><b>تكلفة الذكاء الاصطناعي على العميل قليلة</b> وثابتة تقريبًا.</li>
+    <li>العميل <b>بيستخدمه كل يوم أو كل أسبوع</b>، فبيفضل يدفع.</li>
+    <li>قبل أي كود: اتكلمي مع 15 شخص من الجمهور، واسأليهم بيعملوا إيه دلوقتي، وإيه أكتر حاجة بتضيّع وقتهم أو فلوسهم، ويدفعوا كام.</li></ul></div></details>
+</section>
+
 <section id="v-setup" hidden>
   <h2>الإعدادات</h2>
   <label class="f" for="sCap">أقصى ساعات مذاكرة في الأسبوع</label><input id="sCap" inputmode="numeric">
@@ -331,7 +367,7 @@ details.course>div{padding:0 14px 14px}
 
 <nav class="tabs" aria-label="التنقل">
   <div class="brand"><img src="icon-192.png" alt="" width="34" height="34"><span>شركتي</span></div>
-  <a href="#home">الرئيسية</a><a href="#plan">الخطة</a><a href="#study">المذاكرة</a><a href="#launch">الافتتاح</a><a href="#company">الشركة</a><a href="#capital">رأس المال</a><a href="#money">الفلوس</a><a href="#setup">الإعدادات</a>
+  <a href="#home">الرئيسية</a><a href="#plan">الخطة</a><a href="#study">المذاكرة</a><a href="#launch">الافتتاح</a><a href="#company">الشركة</a><a href="#capital">رأس المال</a><a href="#money">الفلوس</a><a href="#ideas">الأفكار</a><a href="#setup">الإعدادات</a>
 </nav>
 <div id="toast" role="status" aria-live="polite"><span id="tMsg"></span><button id="tBtn" hidden>تراجعي</button></div>
 
@@ -374,10 +410,22 @@ function forecast(A,deals){
 }
 
 /* ---------- state ---------- */
+const IDEAS0=[
+ {id:'I1',p:1,st:'فكرة',t:'نظام الدروس الخصوصية للمدرسين',aud:'مدرس عنده كذا مجموعة وحوالي 150 طالب.',prob:'الحضور، ومين دفع الشهر ومين لأ، والتواصل مع أولياء الأمور. كله بالكشكول والواتساب.',sol:'تسجيل حضور بالكود، وتذكير بالفلوس على واتساب، وتقرير شهري لولي الأمر يكتبه الذكاء الاصطناعي.',comp:'لسه مادورتش. فيه غالبًا تطبيقات للسناتر الكبيرة، محتاجة أشوف هل فيه حاجة للمدرس الفردي.',ai:'قليلة: تقرير واحد لكل طالب في الشهر.',n:'سوق ضخم جدًا، والمدرس بيكسب كويس وبيدفع.'},
+ {id:'I4',p:1,st:'فكرة',t:'نظام أوردرات لبياعين الصفحات',aud:'اللي بيبيعوا من فيسبوك وإنستجرام وواتساب من غير متجر أونلاين.',prob:'أوردرات بتضيع في الرسايل، ومرتجعات مش متسجلة، وفلوس الدفع عند الاستلام عند شركة الشحن محدش متابعها، وصاحبة المشروع مش عارفة هي كسبانة فعلًا ولا لأ.',sol:'تسجيل الأوردر من الموبايل في ثواني، ومتابعة الشحن والتحصيل، ورسالة تأكيد للعميل على واتساب، ومساعد بالعامية: «كسبت كام الشهر ده؟».',comp:'إيزي أوردرز، وزد، وووِلت، ويوكان، وفونديرا، وإضافات شوبيفاي للتحصيل والربح. أغلبهم مبنيين على إن عندك متجر.',ai:'متوسطة: أسئلة المساعد، ويتحط لها حد في كل باقة.',n:'ممكن يبقى باب لعملا زوهو لما يكبروا. ومساعد الواتساب (رقم 3 القديمة) ممكن يتضاف هنا.'},
+ {id:'I6',p:1,st:'فكرة',t:'مساعد مستشارين أنظمة الشركات',aud:'مستشارين وشركات تنفيذ أنظمة الشركات وإدارة العملاء في أي مكان في العالم.',prob:'اجتماعات الاحتياجات طويلة، وكتابة وثيقة المتطلبات بتاخد وقت، وأسئلة مهمة بتتنسي.',sol:'تسجيل الاجتماع، والأداة تطلّع: ملخص الاحتياجات، ومسودة وثيقة المتطلبات، والأسئلة الناقصة، وتقدير مبدئي للمدة.',comp:'أدوات تلخيص الاجتماعات العامة كتير. محتاجة أتأكد هل فيه حاجة متخصصة في متطلبات الأنظمة.',ai:'أعلى شوية: تفريغ الصوت وتحليل نص طويل لكل اجتماع. السعر لازم يغطيها.',n:'ترشيحي الأول: إنتي الجمهور نفسه، والسوق عالمي، والدفع بالدولار.'},
+ {id:'I9',p:1,st:'فكرة',t:'محاسب الفريلانسرز المصريين',aud:'الفريلانسرز اللي بيشتغلوا لعملا برّه وبياخدوا بالدولار.',prob:'مش عارفين الضرايب المطلوبة منهم، ولا يحطوا على جنب قد إيه، والفواتير لخبطة.',sol:'يتابع الفلوس الجاية بالدولار، ويحسب الضرايب، ويطلّع فواتير، ويقولك تحطي على جنب قد إيه كل شهر.',comp:'لسه مادورتش.',ai:'قليلة.',n:'لازم محاسب يراجع قواعد الضرايب قبل أي حاجة.'},
+ {id:'I2',p:0,st:'فكرة',t:'تحصيل الإيجارات لأصحاب العقارات الصغيرين',aud:'حد عنده من 3 لـ 15 شقة أو محل.',prob:'التحصيل والإيصالات والصيانة ومواعيد العقود، كله بكشكول.',sol:'تذكير المستأجر، وإيصالات، ومتابعة الصيانة، وتنبيه قبل انتهاء العقد، وتقرير سنوي بالدخل.',comp:'لسه مادورتش.',ai:'قليلة.',n:''},
+ {id:'I3',p:0,st:'فكرة',t:'دفتر الآجل والشيكات لتجار الجملة',aud:'تاجر بيبيع بالآجل لعشرات المحلات.',prob:'مين عليه كام، والشيكات اللي ميعادها قرّب.',sol:'مساعد يقول كل صبح: النهارده تحصّل من فلان وفلان.',comp:'لسه مادورتش.',ai:'قليلة.',n:'فلوس ضايعة فعلًا، فالقيمة واضحة للتاجر.'},
+ {id:'I5',p:0,st:'فكرة',t:'عروض أسعار من رسالة صوتية للحرفيين',aud:'النجار والكهربائي والمقاول وشركات التشطيب.',prob:'عروض الأسعار مكتوبة بإيد أو على واتساب، وشكلها مش محترم.',sol:'يقول العرض بصوته، يطلعله ملف محترم بالعربي يبعته على واتساب.',comp:'لسه مادورتش.',ai:'قليلة: تفريغ رسالة قصيرة.',n:''},
+ {id:'I7',p:0,st:'فكرة',t:'من إكسل فوضوي لنظام شغال',aud:'شركات صغيرة شغالة على شيتات كتير.',prob:'البيانات متلخبطة ومفيش متابعة.',sol:'ترفع شيتاتها، والذكاء الاصطناعي يفهم الهيكل وينضّف البيانات ويطلّع لوحة متابعة جاهزة.',comp:'لسه مادورتش.',ai:'متوسطة: مرة واحدة عند رفع كل ملف.',n:'مربوطة ببوست الشركات والإكسل.'},
+ {id:'I8',p:0,st:'فكرة',t:'مراجع هوية البراند للمصممين',aud:'الوكالات والمصممين المستقلين.',prob:'التصاميم بتطلع مخالفة لدليل البراند.',sol:'ترفعي الدليل مرة واحدة، وأي تصميم بعد كده يتراجع: اللون، والخط، ومساحة اللوجو.',comp:'المنافسة عالمية وعالية غالبًا.',ai:'متوسطة: تحليل صور.',n:'خبرتك كمصممة.'},
+ {id:'I10',p:0,st:'فكرة',t:'مساعد التقديم على المناقصات',aud:'شركات صغيرة بتقدّم على مناقصات وعطاءات.',prob:'كراسات الشروط طويلة والورق بيضيّع فرص.',sol:'يقرأ الكراسة ويطلّع المطلوب والمواعيد، ويجهّز مسودة الرد.',comp:'لسه مادورتش.',ai:'أعلى: ملفات طويلة.',n:''}
+];
 const KEY='kowarsaty-v2';
 const FEES0={t1:3200,t2:'',t3:'',cmo:24,cm:4};
-const fresh=()=>({v:2,done:{},saved:{p:0,c:0},act:{},asm:{},sc:'متوسط',cap:8,log:[],fees:Object.assign({},FEES0),cl:[],lc:{},mig:{}});
-const norm=o=>{const f=fresh();o=Object.assign(f,o&&typeof o==='object'?o:{});['done','saved','act','asm'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!SC[o.sc])o.sc='متوسط';if(!Array.isArray(o.log))o.log=[];o.fees=Object.assign({},FEES0,o.fees&&typeof o.fees==='object'?o.fees:{});o.cap=num(o.cap)||8;if(!Array.isArray(o.cl))o.cl=[];['lc','mig'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!o.mig.c3){o.done.c3=o.done.c3||Date.now();o.mig.c3=1}if(!o.mig.cap){if(num(o.saved.c)>0&&!o.cl.length)o.cl.push({id:'C0',t:'in',a:num(o.saved.c),d:new Date().toISOString().slice(0,10),n:'اللي كان متسجل قبل كده'});o.mig.cap=1}return o};
+const fresh=()=>({v:2,done:{},saved:{p:0,c:0},act:{},asm:{},sc:'متوسط',cap:8,log:[],fees:Object.assign({},FEES0),cl:[],lc:{},mig:{},ideas:[]});
+const norm=o=>{const f=fresh();o=Object.assign(f,o&&typeof o==='object'?o:{});['done','saved','act','asm'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!SC[o.sc])o.sc='متوسط';if(!Array.isArray(o.log))o.log=[];o.fees=Object.assign({},FEES0,o.fees&&typeof o.fees==='object'?o.fees:{});o.cap=num(o.cap)||8;if(!Array.isArray(o.cl))o.cl=[];['lc','mig'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!Array.isArray(o.ideas))o.ideas=[];if(!o.mig.ideas){if(!o.ideas.length)o.ideas=IDEAS0.map(x=>Object.assign({},x));o.mig.ideas=1}if(!o.mig.c3){o.done.c3=o.done.c3||Date.now();o.mig.c3=1}if(!o.mig.cap){if(num(o.saved.c)>0&&!o.cl.length)o.cl.push({id:'C0',t:'in',a:num(o.saved.c),d:new Date().toISOString().slice(0,10),n:'اللي كان متسجل قبل كده'});o.mig.cap=1}return o};
 let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=fresh()}
 const A=()=>Object.assign({},ASM0,S.asm);
 let pf='all',cf='all',undo=null;
@@ -472,9 +520,46 @@ function render(){
   $('#cfilt').innerHTML=[['all','الكل'],...ck2.map(k=>[k,KT[k]])].map(([k,l])=>`<button class="chip" data-cf="${k}" aria-pressed="${cf===k}">${l}</button>`).join('');
   $('#compList').innerHTML=MONTHS.map(m=>{const li=mItems(m).filter(i=>ck2.includes(i.k)&&(cf==='all'||i.k===cf));if(!li.length)return '';return `<div class="month${m===ck?' cur':''}"><div class="mh"><h3>${esc(mName(m))}</h3></div>${li.map(i=>taskHTML(i)).join('')}</div>`}).join('');
 
-  renderLaunch();renderCapital();renderMoney();
+  renderLaunch();renderCapital();renderMoney();renderIdeas();
   if(document.activeElement!==$('#sCap'))$('#sCap').value=S.cap;
 }
+
+
+/* ---------- product ideas ---------- */
+const IST=['فكرة','بدرس السوق','بكلم عملا','بنبني','اتلغت'];
+const IC={'فكرة':'var(--line)','بدرس السوق':'#b7791f','بكلم عملا':'#2b6cb0','بنبني':'var(--acc)','اتلغت':'#999'};
+const IF=[['aud','الجمهور'],['prob','المشكلة'],['sol','الحل'],['comp','المنافسين'],['ai','تكلفة الذكاء الاصطناعي'],['n','ملاحظات']];
+let ifl='main';const openI=new Set();
+function renderIdeas(){
+  const L=S.ideas,act=L.filter(x=>x.st!=='اتلغت');
+  $('#iStats').innerHTML=[[L.filter(x=>x.p&&x.st!=='اتلغت').length,'مختارة'],[act.filter(x=>!x.p).length,'احتياطي'],[act.filter(x=>x.st!=='فكرة').length,'بدأت أشتغل عليها'],[L.length,'كل الأفكار']].map(([a,b])=>`<div class="stat"><div class="num">${fmt(a)}</div><small>${b}</small></div>`).join('');
+  $('#ifilt').innerHTML=[['main','المختارة'],['res','الاحتياطي'],['all','الكل'],['off','اللي اتلغت']].map(([k,l])=>`<button class="chip" data-ifl="${k}" aria-pressed="${ifl===k}">${l}</button>`).join('');
+  const li=L.filter(x=>ifl==='all'?true:ifl==='off'?x.st==='اتلغت':x.st!=='اتلغت'&&(ifl==='main'?x.p:!x.p));
+  const em={main:'مفيش أفكار مختارة. انقلي فكرة من الاحتياطي.',res:'مفيش أفكار احتياطي.',off:'مفيش أفكار اتلغت.',all:'مفيش أفكار لسه.'}[ifl];
+  $('#iList').innerHTML=li.length?`<div class="icards">${li.map(x=>`<div class="icard" style="--ic:${IC[x.st]||'var(--line)'}">
+    <div class="ih"><h3>${esc(x.t)}</h3><span class="pill${x.p?' main':''}">${x.p?'مختارة':'احتياطي'}</span></div>
+    ${x.prob?`<p class="iq">${esc(x.prob)}</p>`:''}
+    <div class="im"><select data-ist="${esc(x.id)}" aria-label="حالة الفكرة">${IST.map(s=>`<option${s===x.st?' selected':''}>${s}</option>`).join('')}</select>
+      <button class="btn sm" data-ip="${esc(x.id)}">${x.p?'انقليها للاحتياطي':'اختاريها'}</button>
+      <button class="x" data-idel="${esc(x.id)}" aria-label="امسحي الفكرة">×</button></div>
+    <details data-io="${esc(x.id)}"${openI.has(x.id)?' open':''}><summary>التفاصيل والتعديل</summary>
+      <div class="if"><label class="f" for="if-${esc(x.id)}-t">اسم الفكرة</label><input id="if-${esc(x.id)}-t" data-iid="${esc(x.id)}" data-ik="t" value="${esc(x.t)}"></div>
+      ${IF.map(([k,l])=>`<div class="if"><label class="f" for="if-${esc(x.id)}-${k}">${l}</label><textarea class="ar" id="if-${esc(x.id)}-${k}" data-iid="${esc(x.id)}" data-ik="${k}" placeholder="اكتبي هنا">${esc(x[k]||'')}</textarea></div>`).join('')}
+    </details></div>`).join('')}</div>`:`<p class="note">${em}</p>`;
+}
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-ifl]');if(f){ifl=f.dataset.ifl;render();return}
+  const p=e.target.closest('[data-ip]');if(p){const x=S.ideas.find(y=>y.id===p.dataset.ip);if(!x)return;x.p=x.p?0:1;save();toast(x.p?'اتنقلت للمختارة':'اتنقلت للاحتياطي','',()=>{x.p=x.p?0:1;save()});return}
+  const d=e.target.closest('[data-idel]');if(d){const i=S.ideas.findIndex(y=>y.id===d.dataset.idel);if(i<0)return;const [x]=S.ideas.splice(i,1);save();toast('اتمسحت الفكرة','',()=>{S.ideas.splice(i,0,x);save()},6000)}
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.matches('[data-ist]')){const x=S.ideas.find(y=>y.id===t.dataset.ist);if(x){x.st=t.value;save()}return}
+  if(t.matches('[data-iid]')){const x=S.ideas.find(y=>y.id===t.dataset.iid);if(!x)return;const v=t.value.trim().slice(0,2000);if(t.dataset.ik==='t'&&!v){t.value=x.t;return}x[t.dataset.ik]=v;save()}
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details[data-io]')){d.open?openI.add(d.dataset.io):openI.delete(d.dataset.io)}},true);
+$('#ideaForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#idT').value.trim().slice(0,200);if(!t){$('#idT').focus();return}
+  const x={id:'I'+Date.now().toString(36),p:0,st:'فكرة',t,aud:'',prob:'',sol:'',comp:'',ai:'',n:''};S.ideas.unshift(x);openI.add(x.id);$('#idT').value='';ifl='res';save();
+  toast('اتضافت للاحتياطي. كمّلي تفاصيلها تحت.','win',()=>{S.ideas=S.ideas.filter(y=>y.id!==x.id);save()},5000)});
 
 /* ---------- launch tasks + capital ---------- */
 const G={me:'قرارات شخصية',legal:'الورق الرسمي',contracts:'العقود',money:'الفلوس',brand:'الهوية والتسويق',sales:'المبيعات',zoho:'نظام زوهو الداخلي',ops:'التشغيل والتقنية',team:'الفريق'};
@@ -604,7 +689,7 @@ let armed=0;$('#reset').addEventListener('click',e=>{if(Date.now()-armed>4000){a
   const old=S;S=fresh();save();e.target.textContent='صفّري كل حاجة';armed=0;toast('اتصفّر كل حاجة','',()=>{S=old;save()},8000)});
 
 /* ---------- routing ---------- */
-const views=['home','plan','study','launch','company','capital','money','setup'];
+const views=['home','plan','study','launch','company','capital','money','ideas','setup'];
 function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';views.forEach(x=>{$('#v-'+x).hidden=x!==v});
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));window.scrollTo(0,0);
   if(v==='plan'){const el=document.getElementById('m-'+curKey());if(el&&nowKey()>MONTHS[0])setTimeout(()=>el.scrollIntoView({block:'start'}),30)}}
