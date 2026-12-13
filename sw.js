@@ -1,4 +1,4 @@
-const CACHE = 'sherkety-v5';
+const CACHE = 'sherkety-v6';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png', './data.js'];
 
 self.addEventListener('install', e => {

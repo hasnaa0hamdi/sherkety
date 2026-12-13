@@ -172,6 +172,25 @@ details.course>div{padding:0 14px 14px}
   #v-setup{max-width:760px}
   .icards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 }
+.wkh{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.wkh span{width:26px;height:26px;border-radius:7px;background:var(--line)}
+.wkh span.on{background:var(--acc)}
+.wkh span.cur{outline:2px solid var(--acc);outline-offset:2px}
+.qk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.alert{border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--acc) 12%,transparent);margin-bottom:14px}
+.alert b{display:block;margin-bottom:6px}
+.rsteps{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.rsteps button{flex:none;min-height:34px;padding:0 12px;border-radius:17px;border:1.5px solid var(--line);background:none;color:var(--mut);font:500 13px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.rsteps button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rsteps button.ok{color:var(--acc);border-color:var(--acc)}
+.rrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.rrow:last-child{border-bottom:0}
+.rrow .acts{display:flex;gap:6px;flex-wrap:wrap}
+.pick{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.pick:last-child{border-bottom:0}
+.pick input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc);flex:none}
+.pick small{display:block;color:var(--mut)}
+#rvN{direction:rtl;font-size:15px;min-height:90px}
 .iadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
 .icard{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:12px;border-inline-start:5px solid var(--ic,var(--line))}
 .icards .icard{margin-top:0}
@@ -207,6 +226,29 @@ details.course>div{padding:0 14px 14px}
       <div id="late"></div>
     </div>
   </div>
+</section>
+
+<section id="v-week" hidden>
+  <div id="wkMain">
+  <div class="two" style="padding-top:22px">
+    <div>
+      <div class="kick" id="wkKick"></div>
+      <div class="sub" id="wkSub"></div>
+      <h2>مهام الأسبوع</h2>
+      <div class="card" id="wkTasks"></div>
+      <h2>مذاكرة الأسبوع</h2>
+      <div class="card" id="wkStudy"></div>
+    </div>
+    <div>
+      <div id="wkAlert"></div>
+      <h2 style="margin-top:0">بسرعة</h2>
+      <div class="card" id="wkQuick"></div>
+      <h2>المراجعات</h2>
+      <div class="card" id="wkHist"></div>
+    </div>
+  </div>
+  </div>
+  <div id="rev" hidden style="padding-top:22px"></div>
 </section>
 
 <section id="v-plan" hidden>
@@ -355,6 +397,7 @@ details.course>div{padding:0 14px 14px}
 
 <section id="v-setup" hidden>
   <h2>الإعدادات</h2>
+  <label class="f" for="sStart">الصفحة اللي تفتح أول ما تفتحي التطبيق</label><select id="sStart"><option value="home">الرئيسية</option><option value="week">أسبوعي</option></select>
   <label class="f" for="sCap">أقصى ساعات مذاكرة في الأسبوع</label><input id="sCap" inputmode="numeric">
   <h2>نسخة احتياطية</h2>
   <p class="note">التقدم محفوظ على الجهاز ده بس. نزّلي نسخة كل فترة، وبيها تنقلي التقدم لجهاز تاني.</p>
@@ -367,7 +410,7 @@ details.course>div{padding:0 14px 14px}
 
 <nav class="tabs" aria-label="التنقل">
   <div class="brand"><img src="icon-192.png" alt="" width="34" height="34"><span>شركتي</span></div>
-  <a href="#home">الرئيسية</a><a href="#plan">الخطة</a><a href="#study">المذاكرة</a><a href="#launch">الافتتاح</a><a href="#company">الشركة</a><a href="#capital">رأس المال</a><a href="#money">الفلوس</a><a href="#ideas">الأفكار</a><a href="#setup">الإعدادات</a>
+  <a href="#home">الرئيسية</a><a href="#week">أسبوعي</a><a href="#plan">الخطة</a><a href="#study">المذاكرة</a><a href="#launch">الافتتاح</a><a href="#company">الشركة</a><a href="#capital">رأس المال</a><a href="#money">الفلوس</a><a href="#ideas">الأفكار</a><a href="#setup">الإعدادات</a>
 </nav>
 <div id="toast" role="status" aria-live="polite"><span id="tMsg"></span><button id="tBtn" hidden>تراجعي</button></div>
 
@@ -424,8 +467,8 @@ const IDEAS0=[
 ];
 const KEY='kowarsaty-v2';
 const FEES0={t1:3200,t2:'',t3:'',cmo:24,cm:4};
-const fresh=()=>({v:2,done:{},saved:{p:0,c:0},act:{},asm:{},sc:'متوسط',cap:8,log:[],fees:Object.assign({},FEES0),cl:[],lc:{},mig:{},ideas:[]});
-const norm=o=>{const f=fresh();o=Object.assign(f,o&&typeof o==='object'?o:{});['done','saved','act','asm'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!SC[o.sc])o.sc='متوسط';if(!Array.isArray(o.log))o.log=[];o.fees=Object.assign({},FEES0,o.fees&&typeof o.fees==='object'?o.fees:{});o.cap=num(o.cap)||8;if(!Array.isArray(o.cl))o.cl=[];['lc','mig'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!Array.isArray(o.ideas))o.ideas=[];if(!o.mig.ideas){if(!o.ideas.length)o.ideas=IDEAS0.map(x=>Object.assign({},x));o.mig.ideas=1}if(!o.mig.c3){o.done.c3=o.done.c3||Date.now();o.mig.c3=1}if(!o.mig.cap){if(num(o.saved.c)>0&&!o.cl.length)o.cl.push({id:'C0',t:'in',a:num(o.saved.c),d:new Date().toISOString().slice(0,10),n:'اللي كان متسجل قبل كده'});o.mig.cap=1}return o};
+const fresh=()=>({v:2,done:{},saved:{p:0,c:0},act:{},asm:{},sc:'متوسط',cap:8,log:[],fees:Object.assign({},FEES0),cl:[],lc:{},mig:{},ideas:[],wk:{},rv:[],mv:{},sk:{},start:'home'});
+const norm=o=>{const f=fresh();o=Object.assign(f,o&&typeof o==='object'?o:{});['done','saved','act','asm'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!SC[o.sc])o.sc='متوسط';if(!Array.isArray(o.log))o.log=[];o.fees=Object.assign({},FEES0,o.fees&&typeof o.fees==='object'?o.fees:{});o.cap=num(o.cap)||8;if(!Array.isArray(o.cl))o.cl=[];['lc','mig'].forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={}});if(!Array.isArray(o.ideas))o.ideas=[];['wk','mv','sk'].forEach(k=>{if(!o[k]||typeof o[k]!=='object'||Array.isArray(o[k]))o[k]={}});if(!Array.isArray(o.rv))o.rv=[];if(o.start!=='week')o.start='home';if(!o.mig.ideas){if(!o.ideas.length)o.ideas=IDEAS0.map(x=>Object.assign({},x));o.mig.ideas=1}if(!o.mig.c3){o.done.c3=o.done.c3||Date.now();o.mig.c3=1}if(!o.mig.cap){if(num(o.saved.c)>0&&!o.cl.length)o.cl.push({id:'C0',t:'in',a:num(o.saved.c),d:new Date().toISOString().slice(0,10),n:'اللي كان متسجل قبل كده'});o.mig.cap=1}return o};
 let S;try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=fresh()}
 const A=()=>Object.assign({},ASM0,S.asm);
 let pf='all',cf='all',undo=null;
@@ -460,6 +503,7 @@ function studyCost(){const f=S.fees,t1=num(f.t1),t2=num(f.t2),t3=num(f.t3),usd=A
 
 /* ---------- render ---------- */
 function render(){
+  applyMv();
   const ck=curKey(),today=new Date(),launch=new Date(P.launch);
   const dd=Math.ceil((launch-today)/864e5);
   $('#count').textContent=dd>0?`${fmt(dd)} يوم`:`يوم ${fmt(-dd+1)}`;
@@ -520,7 +564,8 @@ function render(){
   $('#cfilt').innerHTML=[['all','الكل'],...ck2.map(k=>[k,KT[k]])].map(([k,l])=>`<button class="chip" data-cf="${k}" aria-pressed="${cf===k}">${l}</button>`).join('');
   $('#compList').innerHTML=MONTHS.map(m=>{const li=mItems(m).filter(i=>ck2.includes(i.k)&&(cf==='all'||i.k===cf));if(!li.length)return '';return `<div class="month${m===ck?' cur':''}"><div class="mh"><h3>${esc(mName(m))}</h3></div>${li.map(i=>taskHTML(i)).join('')}</div>`}).join('');
 
-  renderLaunch();renderCapital();renderMoney();renderIdeas();
+  renderLaunch();renderCapital();renderMoney();renderIdeas();renderWeek();
+  if(document.activeElement!==$('#sStart'))$('#sStart').value=S.start;
   if(document.activeElement!==$('#sCap'))$('#sCap').value=S.cap;
 }
 
@@ -560,6 +605,82 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches(
 $('#ideaForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#idT').value.trim().slice(0,200);if(!t){$('#idT').focus();return}
   const x={id:'I'+Date.now().toString(36),p:0,st:'فكرة',t,aud:'',prob:'',sol:'',comp:'',ai:'',n:''};S.ideas.unshift(x);openI.add(x.id);$('#idT').value='';ifl='res';save();
   toast('اتضافت للاحتياطي. كمّلي تفاصيلها تحت.','win',()=>{S.ideas=S.ideas.filter(y=>y.id!==x.id);save()},5000)});
+
+
+/* ---------- weekly ---------- */
+ITEMS.forEach(i=>{i.m0=i.m});
+function applyMv(){ITEMS.forEach(i=>{i.m=S.mv[i.id]||i.m0})}
+const isoD=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const wkStart=d=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+1)%7));return x};
+const wkKey=(d=new Date())=>isoD(wkStart(d));
+const addDays=(k,n)=>{const x=new Date(k+'T12:00:00');x.setDate(x.getDate()+n);return isoD(x)};
+const tgtWk=()=>new Date().getDay()===5?addDays(wkKey(),7):wkKey();
+const dLabel=k=>new Date(k+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long'});
+const nextM=m=>{let [y,n]=m.split('-').map(Number);n++;if(n>12){n=1;y++}return y+'-'+String(n).padStart(2,'0')};
+const byId=id=>ITEMS.find(i=>i.id===id);
+const hrsSince=k=>(S.log||[]).filter(l=>l.d>=k).reduce((a,l)=>a+num(l.h),0);
+let revOn=false,revStep=0,qkC=null;const RS=['اللي خلص','اللي اتأخر','المذاكرة','الفلوس','الأفكار','مهام الأسبوع','سطر واحد'];
+function lateList(){const ck=curKey(),tw=tgtWk(),prev=S.wk[addDays(tw,-7)]||[],cur=S.wk[tw]||[];const ids=new Set([...prev,...core.filter(i=>i.m<ck).map(i=>i.id)]);return [...ids].map(byId).filter(i=>i&&!isD(i)&&!cur.includes(i.id))}
+function renderWeek(){
+  const wk=wkKey(),tw=tgtWk(),ck=curKey(),sat=new Date().getDay()===6,done=S.rv.some(r=>r.w===tw);
+  $('#wkMain').hidden=revOn;$('#rev').hidden=!revOn;
+  $('#wkKick').textContent=`الأسبوع من ${dLabel(wk)} لـ ${dLabel(addDays(wk,6))}`;
+  $('#wkSub').textContent=sat?'النهارده السبت، يوم المراجعة':`المراجعة الجاية يوم السبت ${dLabel(addDays(wk,7))}`;
+  const ids=S.wk[wk]||[],its=ids.map(byId).filter(Boolean);
+  $('#wkTasks').innerHTML=its.length?`${its.map(i=>taskHTML(i,{short:1,month:i.m!==ck})).join('')}<p class="note" style="margin:8px 0 0">خلص ${fmt(its.filter(isD).length)} من ${fmt(its.length)}</p>`:`<p class="note" style="margin:0 0 10px">لسه ماختارتيش مهام الأسبوع ده.</p><button class="btn sm" data-rev="5">اختاري ٣ مهام</button>`;
+  const h=hrsSince(wk),cap=S.cap,p=Math.min(h/cap*100,100);
+  const per={};(S.log||[]).filter(l=>l.d>=wk).forEach(l=>{per[l.c]=(per[l.c]||0)+num(l.h)});
+  $('#wkStudy').innerHTML=`<div class="num" style="font-size:24px;font-weight:700">${fmt(h,1)} <small class="note">من ${fmt(cap)} ساعات</small></div><div class="trk"><i style="width:${p}%"></i></div>${Object.keys(per).length?Object.entries(per).map(([c,x])=>`<small class="note" style="display:block">${esc((byId(c)||{}).t||'')}: ${fmt(x,1)} ساعة</small>`).join(''):'<small class="note">لسه ماسجلتيش مذاكرة الأسبوع ده.</small>'}`;
+  const late=lateList();
+  $('#wkAlert').innerHTML=!done&&(sat||new Date().getDay()<5&&new Date().getDay()!==6&&!S.rv.some(r=>r.w===wk))?`<div class="alert"><b>${sat?'النهارده يوم المراجعة':'مراجعة الأسبوع ده لسه ماتعملتش'}</b><button class="btn sm pri" data-rev="0">ابدئي المراجعة (ربع ساعة)</button></div>`:late.length?`<div class="alert"><b>عندك ${fmt(late.length)} مهام متأخرة</b><span class="note">هتظبطيها في مراجعة السبت.</span></div>`:'';
+  const sOpts=SIT.filter(i=>!isD(i)).sort((a,b)=>a.m.localeCompare(b.m));
+  if(!qkC||!sOpts.some(i=>i.id===qkC))qkC=(sOpts.find(i=>i.m===ck)||sOpts[0]||{}).id;
+  if(!$('#wkQuick').contains(document.activeElement))$('#wkQuick').innerHTML=sOpts.length?`<label class="f" for="qkC">ذاكرتي إيه؟</label><select id="qkC">${sOpts.map(i=>`<option value="${esc(i.id)}"${i.id===qkC?' selected':''}>${esc(i.t)}</option>`).join('')}</select><div class="qk"><button class="btn sm pri" data-qk="1">ذاكرت ساعة</button><button class="btn sm" data-qk="0.5">ذاكرت نص ساعة</button><button class="btn sm" data-gocap>حوّشت</button><button class="btn sm" data-goidea>فكرة جديدة</button></div><div class="row"><button class="btn sm" data-rev="0">مراجعة الأسبوع</button></div>`:`<div class="qk"><button class="btn sm" data-gocap>حوّشت</button><button class="btn sm" data-goidea>فكرة جديدة</button><button class="btn sm" data-rev="0">مراجعة الأسبوع</button></div>`;
+  const ws=[];for(let i=11;i>=0;i--)ws.push(addDays(tw,-7*i));
+  const notes=[...S.rv].filter(r=>r.n).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,3);
+  $('#wkHist').innerHTML=`<small class="note">آخر ١٢ أسبوع. الملوّن يعني عملتي المراجعة.</small><div class="wkh">${ws.map(k=>`<span class="${S.rv.some(r=>r.w===k)?'on':''}${k===tw?' cur':''}" title="أسبوع ${esc(dLabel(k))}"></span>`).join('')}</div>${notes.map(r=>`<p class="note" style="margin:10px 0 0"><b>${esc(dLabel(r.d))}:</b> ${esc(r.n)}</p>`).join('')}`;
+  if(revOn)renderRev();
+}
+function renderRev(){
+  const tw=tgtWk(),since=Date.now()-7*864e5,ck=curKey();let b='';
+  if(revStep===0){const d=ITEMS.filter(i=>S.done[i.id]>=since&&!S.sk[i.id]);const h=(S.log||[]).filter(l=>daysAgo(l.d)<7).reduce((a,l)=>a+num(l.h),0);
+    b=`<h2 style="margin-top:0">اللي خلص آخر ٧ أيام</h2>${d.length?d.map(i=>`<div class="rrow"><span>✓ ${esc(i.t)}</span><small class="note">${KT[i.k]}</small></div>`).join(''):'<p class="note">مفيش مهام اتعلّم عليها الأسبوع ده. عادي، أسبوع وعدى.</p>'}<p class="note">ومذاكرتي ${fmt(h,1)} ساعة.</p>`}
+  if(revStep===1){const L=lateList(),cur=S.wk[tw]||[];
+    b=`<h2 style="margin-top:0">اللي اتأخر</h2><p class="note">لكل مهمة: تدخل مهام الأسبوع ده، ولا تتأجل للشهر الجاي، ولا تتشال خالص؟</p>${cur.length?`<p class="note">مهام الأسبوع ده لحد دلوقتي: ${fmt(cur.length)} من ٣.</p>`:''}${L.length?L.map(i=>`<div class="rrow"><div><b>${esc(i.t)}</b><small class="note" style="display:block">${esc(mName(i.m))} · ${KT[i.k]}</small></div><div class="acts"><button class="btn sm" data-rl="${esc(i.id)}|wk">للأسبوع ده</button><button class="btn sm" data-rl="${esc(i.id)}|mo">للشهر الجاي</button><button class="btn sm" data-rl="${esc(i.id)}|sk">شيليها</button></div></div>`).join(''):'<p class="note">مفيش حاجة متأخرة. برافو!</p>'}`}
+  if(revStep===2){const h=(S.log||[]).filter(l=>daysAgo(l.d)<7).reduce((a,l)=>a+num(l.h),0),p=Math.min(h/S.cap*100,100);
+    b=`<h2 style="margin-top:0">المذاكرة</h2><div class="num" style="font-size:28px;font-weight:700">${fmt(h,1)} <small class="note">من ${fmt(S.cap)} ساعات</small></div><div class="trk"><i style="width:${p}%"></i></div><p class="note">${h>=S.cap?'وصلتي الهدف.':h>=S.cap/2?'أكتر من النص. كويس.':'أقل من النص. لو ده بيتكرر، يمكن الهدف محتاج يقل من الإعدادات.'}</p>`}
+  if(revStep===3){const mk=nowKey(),inM=S.cl.filter(x=>x.t==='in'&&x.d.slice(0,7)===mk).reduce((a,x)=>a+num(x.a),0);
+    b=`<h2 style="margin-top:0">الفلوس</h2><p>حوّشتي للشركة الشهر ده: <b>${fmt(inM)} جنيه</b>. الرصيد كله ${fmt(capBal())} جنيه.</p><div class="iadd"><div><label class="f" for="rvA">حوّشتي حاجة الأسبوع ده؟ (جنيه)</label><input id="rvA" inputmode="decimal" placeholder="مثلًا 2000"></div><button class="btn pri" data-rsave>سجّلي</button></div>`}
+  if(revStep===4){const nw=S.ideas.filter(x=>{const t=parseInt(String(x.id).slice(1),36);return t>1e12&&t>=since}),em=S.ideas.filter(x=>x.p&&x.st!=='اتلغت'&&(!x.prob||!x.aud));
+    b=`<h2 style="margin-top:0">الأفكار</h2>${nw.length?`<p>ضفتي ${fmt(nw.length)} فكرة الأسبوع ده: ${nw.map(x=>esc(x.t)).join('، ')}</p>`:'<p class="note">ماضفتيش أفكار جديدة الأسبوع ده.</p>'}${em.length?`<p class="note">أفكار مختارة لسه تفاصيلها ناقصة: ${em.map(x=>esc(x.t)).join('، ')}</p>`:''}<a class="btn sm" href="#ideas">افتحي الأفكار</a>`}
+  if(revStep===5){const cur=S.wk[tw]||[],ord=x=>cur.includes(x.id)?0:x.m<ck?1:x.m===ck?2:3;
+    const C=core.filter(i=>!isD(i)&&i.m<=nextM(ck)).sort((a,b)=>ord(a)-ord(b)||a.m.localeCompare(b.m));
+    b=`<h2 style="margin-top:0">اختاري ٣ مهام لأسبوع ${esc(dLabel(tw))}</h2><p class="note">اخترتي ${fmt(cur.length)} من ٣. المتأخر والشهر ده الأول.</p><div>${C.map(i=>`<label class="pick"><input type="checkbox" data-pk="${esc(i.id)}"${cur.includes(i.id)?' checked':''}><span>${esc(i.t)}<small>${esc(mName(i.m))} · ${KT[i.k]}${i.m<ck?' · متأخرة':''}</small></span></label>`).join('')||'<p class="note">مفيش مهام مفتوحة.</p>'}</div>`}
+  if(revStep===6){const old=S.rv.find(r=>r.w===tw);
+    b=`<h2 style="margin-top:0">الأسبوع ده كان عامل إزاي؟</h2><p class="note">سطر واحد بس: حاجة اتعلمتيها، أو حاجة ضايقتك، أو حاجة فرحتك.</p><textarea id="rvN" maxlength="500" placeholder="اكتبي هنا">${esc(revNote||(old?old.n:''))}</textarea>`}
+  const last=revStep===RS.length-1;
+  $('#rev').innerHTML=`<div class="mh" style="padding-top:0"><h2 style="margin:0">مراجعة الأسبوع</h2><button class="btn sm" data-rclose>اقفلي</button></div><div class="rsteps">${RS.map((t,i)=>`<button data-rgo="${i}"${i===revStep?' aria-current="step"':''}${i<revStep?' class="ok"':''}>${fmt(i+1)}. ${t}</button>`).join('')}</div><div class="card" style="max-width:820px">${b}</div><div class="row" style="max-width:820px">${revStep>0?'<button class="btn" data-rgo="'+(revStep-1)+'">السابق</button>':''}${last?'<button class="btn pri" data-rdone>خلّصي المراجعة</button>':'<button class="btn pri" data-rgo="'+(revStep+1)+'">التالي</button>'}</div>`;
+}
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-rev]');if(r){revOn=true;revStep=num(r.dataset.rev);location.hash='#week';render();window.scrollTo(0,0);return}
+  const g=e.target.closest('[data-rgo]');if(g){const n=$('#rvN');if(n)revNote=n.value;revStep=num(g.dataset.rgo);render();window.scrollTo(0,0);return}
+  if(e.target.closest('[data-rclose]')){revOn=false;render();return}
+  const q=e.target.closest('[data-qk]');if(q){const sel=$('#qkC');if(sel)qkC=sel.value;addLog(qkC,num(q.dataset.qk),todayISO());return}
+  if(e.target.closest('[data-gocap]')){cType='in';location.hash='#capital';setTimeout(()=>{render();$('#cpA').focus()},60);return}
+  if(e.target.closest('[data-goidea]')){location.hash='#ideas';setTimeout(()=>$('#idT').focus(),60);return}
+  if(e.target.closest('[data-rsave]')){const a=num($('#rvA').value);if(!(a>0)){$('#rvA').focus();return}const x={id:'C'+Date.now().toString(36),t:'in',a,d:todayISO(),n:'من مراجعة الأسبوع'};S.cl.push(x);save();toast(`اتسجل ${fmt(a)} جنيه · الرصيد ${fmt(capBal())}`,'win',()=>{S.cl=S.cl.filter(y=>y.id!==x.id);save()});return}
+  const rl=e.target.closest('[data-rl]');if(rl){const [id,a]=rl.dataset.rl.split('|'),it=byId(id),tw=tgtWk();if(!it)return;
+    if(a==='wk'){const cur=S.wk[tw]=S.wk[tw]||[];if(cur.length>=3){toast('مهام الأسبوع ٣ خلاص. شيلي واحدة الأول من خطوة «مهام الأسبوع».');return}cur.push(id);save();toast('دخلت مهام الأسبوع','',()=>{S.wk[tw]=S.wk[tw].filter(x=>x!==id);save()});return}
+    if(a==='mo'){const old=S.mv[id],to=nextM(curKey());S.mv[id]=to;save();toast(`اتأجلت لـ ${mName(to)}`,'',()=>{if(old)S.mv[id]=old;else delete S.mv[id];save()});return}
+    if(a==='sk'){S.done[id]=Date.now();S.sk[id]=1;save();toast('اتشالت','',()=>{delete S.done[id];delete S.sk[id];save()});return}}
+  if(e.target.closest('[data-rdone]')){const tw=tgtWk(),n=($('#rvN')||{}).value||'',i=S.rv.findIndex(r=>r.w===tw),rec={w:tw,d:todayISO(),n:n.trim().slice(0,500),h:+((S.log||[]).filter(l=>daysAgo(l.d)<7).reduce((a,l)=>a+num(l.h),0)).toFixed(1)};if(i>=0)S.rv[i]=rec;else S.rv.push(rec);revOn=false;revNote='';save();window.scrollTo(0,0);toast('خلصتي مراجعة الأسبوع. أسبوع حلو!','win');return}
+});
+let revNote='';
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.matches('[data-pk]')){const tw=tgtWk(),cur=S.wk[tw]=S.wk[tw]||[],id=t.dataset.pk;if(t.checked){if(cur.length>=3){t.checked=false;toast('٣ مهام بس. شيلي واحدة الأول.');return}cur.push(id)}else S.wk[tw]=cur.filter(x=>x!==id);save();return}
+  if(t.id==='qkC'){qkC=t.value;return}
+  if(t.id==='sStart'){S.start=t.value==='week'?'week':'home';save();toast('اتحفظ')}
+});
 
 /* ---------- launch tasks + capital ---------- */
 const G={me:'قرارات شخصية',legal:'الورق الرسمي',contracts:'العقود',money:'الفلوس',brand:'الهوية والتسويق',sales:'المبيعات',zoho:'نظام زوهو الداخلي',ops:'التشغيل والتقنية',team:'الفريق'};
@@ -689,8 +810,8 @@ let armed=0;$('#reset').addEventListener('click',e=>{if(Date.now()-armed>4000){a
   const old=S;S=fresh();save();e.target.textContent='صفّري كل حاجة';armed=0;toast('اتصفّر كل حاجة','',()=>{S=old;save()},8000)});
 
 /* ---------- routing ---------- */
-const views=['home','plan','study','launch','company','capital','money','ideas','setup'];
-function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';views.forEach(x=>{$('#v-'+x).hidden=x!==v});
+const views=['home','week','plan','study','launch','company','capital','money','ideas','setup'];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:(h?'home':S.start);views.forEach(x=>{$('#v-'+x).hidden=x!==v});
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));window.scrollTo(0,0);
   if(v==='plan'){const el=document.getElementById('m-'+curKey());if(el&&nowKey()>MONTHS[0])setTimeout(()=>el.scrollIntoView({block:'start'}),30)}}
 addEventListener('hashchange',route);
