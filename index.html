@@ -274,6 +274,8 @@ details.course>div{padding:0 14px 14px}
   <h2>الكورسات</h2>
   <div class="chips" id="sfilt" role="group" aria-label="المجال"></div>
   <div id="studyList"></div>
+  <h2>من غير ميعاد</h2>
+  <div class="card" id="nmList"></div>
   <h2>لو فضل وقت (مش ضرورية)</h2>
   <div id="optList"></div>
   <p class="note">اتشالوا خالص لأنهم أقل من مستواكي: كورسات بايثون الأساسية، وأساسيات رياكت، ومقدمة الداتابيز.</p>
@@ -477,7 +479,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 const isD=it=>!!S.done[it.id];
-const core=ITEMS.filter(i=>!i.opt);
+const core=ITEMS.filter(i=>!i.opt&&!i.nm);const NM=ITEMS.filter(i=>i.nm);
 const TRK={ai:['الذكاء الاصطناعي','var(--k-course)',['c1','c2','c3','c4','c6','c8','c9']],zoho:['شهادات زوهو والشراكة','var(--k-exam)',['e1','e2','e3','pt3']],biz:['البيزنس والشركة','var(--k-hiring)',['c5','c7','c10']],proj:['المشاريع','var(--k-project)',['p1','p2','p3','p3b','p3c']]};
 const trOf=id=>Object.keys(TRK).find(t=>TRK[t][2].includes(id));
 const SIT=ITEMS.filter(i=>i.h&&trOf(i.id));
@@ -487,7 +489,7 @@ const daysAgo=s=>(Date.now()-new Date(s+'T12:00:00'))/864e5;
 const cStat=i=>{const h=logH(i.id),p=Math.min(h/i.h*100,100),d=isD(i),late=!d&&i.m<curKey();return {h,p:d?100:p,st:d?'done':h>0?'prog':'none',late}};
 const CST={done:'خلص',prog:'شغالة فيه',none:'لسه مابدأتيش'};
 let sf='all',hideD=false,selC=null;const openC=new Set();const wide=matchMedia('(min-width:900px)');
-const mItems=m=>ITEMS.filter(i=>i.m===m);
+const mItems=m=>ITEMS.filter(i=>i.m===m&&!i.nm);
 const mPct=m=>{const c=mItems(m).filter(i=>!i.opt);return c.length?c.filter(isD).length/c.length*100:0};
 const mHours=m=>mItems(m).filter(i=>!i.opt&&i.h).reduce((a,i)=>a+i.h,0);
 
@@ -565,6 +567,7 @@ function render(){
   $('#compList').innerHTML=MONTHS.map(m=>{const li=mItems(m).filter(i=>ck2.includes(i.k)&&(cf==='all'||i.k===cf));if(!li.length)return '';return `<div class="month${m===ck?' cur':''}"><div class="mh"><h3>${esc(mName(m))}</h3></div>${li.map(i=>taskHTML(i)).join('')}</div>`}).join('');
 
   renderLaunch();renderCapital();renderMoney();renderIdeas();renderWeek();
+  $('#nmList').innerHTML=NM.map(i=>taskHTML(i)).join('')||'<p class="note">مفيش.</p>';
   if(document.activeElement!==$('#sStart'))$('#sStart').value=S.start;
   if(document.activeElement!==$('#sCap'))$('#sCap').value=S.cap;
 }
@@ -627,7 +630,7 @@ function renderWeek(){
   $('#wkKick').textContent=`الأسبوع من ${dLabel(wk)} لـ ${dLabel(addDays(wk,6))}`;
   $('#wkSub').textContent=sat?'النهارده السبت، يوم المراجعة':`المراجعة الجاية يوم السبت ${dLabel(addDays(wk,7))}`;
   const ids=S.wk[wk]||[],its=ids.map(byId).filter(Boolean);
-  $('#wkTasks').innerHTML=its.length?`${its.map(i=>taskHTML(i,{short:1,month:i.m!==ck})).join('')}<p class="note" style="margin:8px 0 0">خلص ${fmt(its.filter(isD).length)} من ${fmt(its.length)}</p>`:`<p class="note" style="margin:0 0 10px">لسه ماختارتيش مهام الأسبوع ده.</p><button class="btn sm" data-rev="5">اختاري ٣ مهام</button>`;
+  $('#wkTasks').innerHTML=its.length?`${its.map(i=>taskHTML(i,{short:1,month:i.m!==ck&&!i.nm})).join('')}<p class="note" style="margin:8px 0 0">خلص ${fmt(its.filter(isD).length)} من ${fmt(its.length)}</p>`:`<p class="note" style="margin:0 0 10px">لسه ماختارتيش مهام الأسبوع ده.</p><button class="btn sm" data-rev="5">اختاري ٣ مهام</button>`;
   const h=hrsSince(wk),cap=S.cap,p=Math.min(h/cap*100,100);
   const per={};(S.log||[]).filter(l=>l.d>=wk).forEach(l=>{per[l.c]=(per[l.c]||0)+num(l.h)});
   $('#wkStudy').innerHTML=`<div class="num" style="font-size:24px;font-weight:700">${fmt(h,1)} <small class="note">من ${fmt(cap)} ساعات</small></div><div class="trk"><i style="width:${p}%"></i></div>${Object.keys(per).length?Object.entries(per).map(([c,x])=>`<small class="note" style="display:block">${esc((byId(c)||{}).t||'')}: ${fmt(x,1)} ساعة</small>`).join(''):'<small class="note">لسه ماسجلتيش مذاكرة الأسبوع ده.</small>'}`;
@@ -654,8 +657,8 @@ function renderRev(){
   if(revStep===4){const nw=S.ideas.filter(x=>{const t=parseInt(String(x.id).slice(1),36);return t>1e12&&t>=since}),em=S.ideas.filter(x=>x.p&&x.st!=='اتلغت'&&(!x.prob||!x.aud));
     b=`<h2 style="margin-top:0">الأفكار</h2>${nw.length?`<p>ضفتي ${fmt(nw.length)} فكرة الأسبوع ده: ${nw.map(x=>esc(x.t)).join('، ')}</p>`:'<p class="note">ماضفتيش أفكار جديدة الأسبوع ده.</p>'}${em.length?`<p class="note">أفكار مختارة لسه تفاصيلها ناقصة: ${em.map(x=>esc(x.t)).join('، ')}</p>`:''}<a class="btn sm" href="#ideas">افتحي الأفكار</a>`}
   if(revStep===5){const cur=S.wk[tw]||[],ord=x=>cur.includes(x.id)?0:x.m<ck?1:x.m===ck?2:3;
-    const C=core.filter(i=>!isD(i)&&i.m<=nextM(ck)).sort((a,b)=>ord(a)-ord(b)||a.m.localeCompare(b.m));
-    b=`<h2 style="margin-top:0">اختاري ٣ مهام لأسبوع ${esc(dLabel(tw))}</h2><p class="note">اخترتي ${fmt(cur.length)} من ٣. المتأخر والشهر ده الأول.</p><div>${C.map(i=>`<label class="pick"><input type="checkbox" data-pk="${esc(i.id)}"${cur.includes(i.id)?' checked':''}><span>${esc(i.t)}<small>${esc(mName(i.m))} · ${KT[i.k]}${i.m<ck?' · متأخرة':''}</small></span></label>`).join('')||'<p class="note">مفيش مهام مفتوحة.</p>'}</div>`}
+    const C=[...core.filter(i=>!isD(i)&&i.m<=nextM(ck)),...NM.filter(i=>!isD(i))].sort((a,b)=>ord(a)-ord(b)||a.m.localeCompare(b.m));
+    b=`<h2 style="margin-top:0">اختاري ٣ مهام لأسبوع ${esc(dLabel(tw))}</h2><p class="note">اخترتي ${fmt(cur.length)} من ٣. المتأخر والشهر ده الأول.</p><div>${C.map(i=>`<label class="pick"><input type="checkbox" data-pk="${esc(i.id)}"${cur.includes(i.id)?' checked':''}><span>${esc(i.t)}<small>${i.nm?'من غير ميعاد':esc(mName(i.m))} · ${KT[i.k]}${!i.nm&&i.m<ck?' · متأخرة':''}</small></span></label>`).join('')||'<p class="note">مفيش مهام مفتوحة.</p>'}</div>`}
   if(revStep===6){const old=S.rv.find(r=>r.w===tw);
     b=`<h2 style="margin-top:0">الأسبوع ده كان عامل إزاي؟</h2><p class="note">سطر واحد بس: حاجة اتعلمتيها، أو حاجة ضايقتك، أو حاجة فرحتك.</p><textarea id="rvN" maxlength="500" placeholder="اكتبي هنا">${esc(revNote||(old?old.n:''))}</textarea>`}
   const last=revStep===RS.length-1;
